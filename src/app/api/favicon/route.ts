@@ -4,6 +4,7 @@ import { createHash } from 'crypto'
 export const dynamic = 'force-dynamic'
 
 const SIZE = 64
+const HOSTNAME_PATTERN = /^[a-z0-9.-]+\.[a-z]{2,}$/i
 // A domain that will never have an indexed favicon — used purely to learn
 // what Google's "no favicon found" placeholder image looks like right now.
 const REFERENCE_DOMAIN = 'zz-no-such-domain-9f3k2x.invalid'
@@ -47,6 +48,9 @@ export async function GET(request: NextRequest) {
   const domain = request.nextUrl.searchParams.get('domain')
   if (!domain) {
     return NextResponse.json({ error: 'missing domain' }, { status: 400 })
+  }
+  if (!HOSTNAME_PATTERN.test(domain)) {
+    return NextResponse.json({ error: 'invalid domain' }, { status: 400 })
   }
 
   const [{ hash, ok }, refHash] = await Promise.all([
