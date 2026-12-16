@@ -22,11 +22,14 @@ export function entryCategories(entry: DirectoryEntry): string[] {
 }
 
 // One fetch per request: React cache() lets the layout, page, metadata and
-// JSON-LD share the result. The fetch itself is revalidated every 5 minutes.
+// JSON-LD share the result. The fetch itself is revalidated every 60s as a safety net,
+// and on demand via POST /api/revalidate (tag: 'directory').
 // On failure we throw (rather than return []) so Next keeps serving the last
 // good static page instead of caching an empty directory.
 export const getEntries = cache(async (): Promise<DirectoryEntry[]> => {
-  const res = await fetch(API_URL, { next: { revalidate: 300 } })
+  const res = await fetch(API_URL, {
+    next: { revalidate: 60, tags: ['directory'] },
+  })
   if (!res.ok) throw new Error(`Directory API responded ${res.status}`)
   const data = await res.json()
   if (!Array.isArray(data)) throw new Error('Directory API returned a non-array')

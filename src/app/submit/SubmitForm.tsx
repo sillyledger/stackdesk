@@ -3,7 +3,8 @@
 import { useState } from 'react'
 
 const SHORT_DESCRIPTION_LIMIT = 100
-const SUBMIT_URL = 'https://client.ryoka.xyz/api/public/submit'
+// Same-origin server route; it forwards to Ryoka OS (browser CORS is blocked).
+const SUBMIT_URL = '/api/submit'
 
 export default function SubmitForm({
   categories: categoryOptions,
@@ -14,6 +15,7 @@ export default function SubmitForm({
   const [shortDescription, setShortDescription] = useState('')
   const [longDescription, setLongDescription] = useState('')
   const [url, setUrl] = useState('')
+  const [honeypot, setHoneypot] = useState('')
   // Order matters: the first category selected is the primary one.
   const [categories, setCategories] = useState<string[]>([])
   const [submitted, setSubmitted] = useState(false)
@@ -56,6 +58,7 @@ export default function SubmitForm({
           long_description: longDescription.trim(),
           url: url.trim(),
           categories,
+          company_website: honeypot,
         }),
       })
 
@@ -99,6 +102,20 @@ export default function SubmitForm({
       </p>
 
       <form className="submit-form" onSubmit={handleSubmit}>
+        <div
+          aria-hidden="true"
+          style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}
+        >
+          <input
+            type="text"
+            name="company_website"
+            tabIndex={-1}
+            autoComplete="off"
+            value={honeypot}
+            onChange={(e) => setHoneypot(e.target.value)}
+          />
+        </div>
+
         <div className="form-group">
           <label className="form-label" htmlFor="name">Brand name</label>
           <input
