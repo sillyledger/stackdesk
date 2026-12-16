@@ -5,7 +5,6 @@ import ToolIcon from '../../components/ToolIcon'
 import ToolCard from '../../components/ToolCard'
 import { getEntries, entryCategories } from '../../lib/directory'
 import { categoryLabel, categorySlug } from '../../lib/categories'
-import { entryFlags } from '../../lib/categoryList'
 import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from '../../lib/site'
 
 export async function generateStaticParams() {
@@ -42,7 +41,6 @@ export default async function ToolPage({
   if (!entry) notFound()
 
   const cats = entryCategories(entry)
-  const flags = entryFlags(entry)
 
   const similar = entries
     .filter(
@@ -108,8 +106,6 @@ export default async function ToolPage({
                 {categoryLabel(c)}
               </Link>
             ))}
-            {flags.free_tier && <span className="category-tag">Free tier</span>}
-            {flags.open_source && <span className="category-tag">Open source</span>}
             {entry.type === 'ryoka' && <span className="label-made">Made by us</span>}
             {entry.type === 'affiliate' && <span className="label-affiliate">Affiliate</span>}
           </div>

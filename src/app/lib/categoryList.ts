@@ -26,12 +26,3 @@ export function buildCategoryList(entries: DirectoryEntry[]): CategoryItem[] {
     }))
     .sort((a, b) => a.label.localeCompare(b.label))
 }
-
-/**
- * Optional pricing/licence flags. The directory API does not return these yet,
- * so nothing is ever shown or filtered unless Ryoka OS starts sending them.
- */
-export type EntryFlags = { free_tier?: boolean | null; open_source?: boolean | null }
-export function entryFlags(entry: DirectoryEntry): EntryFlags {
-  return entry as DirectoryEntry & EntryFlags
-}

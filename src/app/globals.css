@@ -103,7 +103,7 @@ h2 {
 }
 p { color: var(--muted); margin-bottom: 16px; }
 .section-label, .back-link, .breadcrumb, .count, .form-label, .form-hint,
-.category-tag, .label-made, .label-affiliate, .segmented button, .search-key {
+.category-tag, .label-made, .label-affiliate, .search-key {
   font-family: var(--font-mono);
   font-size: var(--size-label);
   line-height: 1.75;
@@ -135,7 +135,7 @@ a.inline:hover { text-decoration: underline; }
 .search-box {
   display: flex; align-items: center; gap: 12px;
   background: var(--panel); border: 1px solid var(--line-strong);
-  padding: 0 16px; margin-bottom: 16px; max-width: 640px;
+  padding: 0 16px; margin-bottom: 32px; max-width: 640px;
 }
 .search-box:focus-within { border-color: var(--blue); }
 .search-prompt { font-family: var(--font-mono); color: var(--blue); }
@@ -146,12 +146,7 @@ a.inline:hover { text-decoration: underline; }
 .search-box input::placeholder { color: var(--muted); }
 .search-key { color: var(--muted); border: 1px solid var(--line-strong); padding: 0 8px; }
 
-.segmented { display: inline-flex; border: 1px solid var(--line-strong); margin-bottom: 32px; }
-.segmented button { padding: 4px 16px; color: var(--muted); border-right: 1px solid var(--line-strong); }
-.segmented button:last-child { border-right: 0; }
-.segmented button:hover:not(:disabled) { color: var(--text); }
-.segmented button.active { background: var(--text); color: var(--panel); }
-.segmented button:disabled { opacity: 0.4; cursor: not-allowed; }
+/* search + empty */
 .empty { color: var(--muted); }
 
 /* ── Tiles ── */

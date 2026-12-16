@@ -7,7 +7,7 @@ positioning tool for the [Ryoka](https://ryoka.xyz) product ecosystem. It
 lists Ryoka's own products alongside third-party tools, organized by
 category, with a clean detail page for every listing.
 
-Live at [stackdesk.work](https://stackdesk.work).
+Live at [harova.xyz](https://harova.xyz).
 
 ## What it does
 
