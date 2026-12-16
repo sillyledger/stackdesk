@@ -55,12 +55,17 @@ button { cursor: pointer; background: none; border: 0; }
   z-index: 20;
 }
 .wordmark {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: var(--size-body);
   letter-spacing: 0;
 }
+
+.logo-mark { flex: none; }
+.topbar .logo-mark g { stroke: var(--panel); }
 .sidebar .wordmark { padding: 0 24px; margin-bottom: 32px; }
 .sidebar-menu { display: flex; flex-direction: column; margin-bottom: 32px; }
 .sidebar-menu a { padding: 4px 24px; color: var(--muted); }

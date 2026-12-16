@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import SidebarShell from './SidebarShell'
 import NavLink from './NavLink'
+import Logo from './Logo'
 import type { CategoryItem } from '../lib/categoryList'
 
 export default function Sidebar({
@@ -12,7 +13,7 @@ export default function Sidebar({
 }) {
   return (
     <SidebarShell name={name}>
-      <Link href="/" className="wordmark">{name}</Link>
+      <Link href="/" className="wordmark"><Logo />{name}</Link>
 
       <nav className="sidebar-menu" aria-label="Main">
         <NavLink href="/">

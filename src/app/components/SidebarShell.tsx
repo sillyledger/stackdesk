@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import Logo from './Logo'
 
 /**
  * Client leaf: owns only the mobile drawer open/close state. The sidebar
@@ -25,7 +26,7 @@ export default function SidebarShell({
   return (
     <>
       <header className="topbar">
-        <Link href="/" className="wordmark">{name}</Link>
+        <Link href="/" className="wordmark"><Logo />{name}</Link>
         <button
           type="button"
           className="topbar-toggle"
