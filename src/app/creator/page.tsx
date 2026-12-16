@@ -1,9 +1,10 @@
+import { SITE_URL } from '../lib/site'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'About the Creator — Pieter Borremans',
   description:
-    'Harova was created by Pieter Borremans, founder of Ryoka, maker of Sorano, Aegos Intel, TWO Docs, Kira, Kiroka, and other micro-SaaS software. He is also a blogger and writer on Indiehacker.blog.',
+    'Stackdesk was created by Pieter Borremans, founder of Ryoka, maker of Sorano, Aegos Intel, TWO Docs, Kira, Kiroka, and other micro-SaaS software. He is also a blogger and writer on Indiehacker.blog.',
 }
 
 // ─── Person schema (JSON-LD) ───
@@ -13,7 +14,7 @@ const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Pieter Borremans',
-  url: 'https://harova.xyz/creator',
+  url: `${SITE_URL}/creator`,
   image: 'https://www.indiehacker.blog/Pieter-Borremans-founder.jpeg',
   jobTitle: 'Founder',
   description:
@@ -39,7 +40,7 @@ const personSchema = {
 
 export default function CreatorPage() {
   return (
-    <div className="container page">
+    <div className="page">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
@@ -49,17 +50,17 @@ export default function CreatorPage() {
 
       <img
         src="https://www.indiehacker.blog/Pieter-Borremans-founder.jpeg"
-        alt="Pieter Borremans, founder of Ryoka and creator of Harova"
+        alt="Pieter Borremans, founder of Ryoka and creator of Stackdesk"
         className="creator-photo"
         width={96}
         height={96}
       />
 
       <h1>About the Creator</h1>
-      <p className="page-subtitle">Harova is built and maintained by Pieter Borremans.</p>
+      <p className="page-subtitle">Stackdesk is built and maintained by Pieter Borremans.</p>
 
       <p>
-        Harova was created by <strong>Pieter Borremans</strong>, founder of{' '}
+        Stackdesk was created by <strong>Pieter Borremans</strong>, founder of{' '}
         <a href="https://ryoka.xyz" className="inline" target="_blank" rel="noopener noreferrer">Ryoka</a>{' '}
         — an umbrella and permanent-capital company that builds, acquires, and
         invests in software and other assets for the long term.
@@ -74,7 +75,7 @@ export default function CreatorPage() {
 
       <h2>Things Pieter has built</h2>
       <p>
-        Alongside Harova, Pieter is the maker of a range of micro-SaaS products
+        Alongside Stackdesk, Pieter is the maker of a range of micro-SaaS products
         under and around Ryoka, including:
       </p>
       <ul>
@@ -108,7 +109,7 @@ export default function CreatorPage() {
 
       <h2>Get in touch</h2>
       <p>
-        Reach Pieter and the Harova team at{' '}
+        Reach Pieter and the Stackdesk team at{' '}
         <a href="mailto:harova@ryoka.xyz" className="inline">harova@ryoka.xyz</a>.
       </p>
     </div>

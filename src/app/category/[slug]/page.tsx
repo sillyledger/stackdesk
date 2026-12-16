@@ -3,18 +3,17 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import ToolCard from '../../components/ToolCard'
 import { getEntries, entryCategories } from '../../lib/directory'
-import { categoryLabel, categorySlug } from '../../lib/categories'
+import { buildCategoryList } from '../../lib/categoryList'
+import { SITE_NAME, SITE_URL } from '../../lib/site'
 
-const SITE_URL = 'https://harova.xyz'
-
-export const dynamic = 'force-dynamic'
-
-function allCategories(entries: Awaited<ReturnType<typeof getEntries>>) {
-  const set = new Set<string>()
-  entries.forEach((e) => {
-    entryCategories(e).forEach((c) => set.add(c))
-  })
-  return Array.from(set).sort()
+async function load(slug: string) {
+  const entries = await getEntries()
+  const category = buildCategoryList(entries).find((c) => c.slug === slug)
+  if (!category) return null
+  return {
+    category,
+    tools: entries.filter((e) => entryCategories(e).includes(category.name)),
+  }
 }
 
 export async function generateMetadata({
@@ -22,28 +21,17 @@ export async function generateMetadata({
 }: {
   params: { slug: string }
 }): Promise<Metadata> {
-  const entries = await getEntries()
-  const category = allCategories(entries).find(
-    (c) => categorySlug(c) === params.slug
-  )
+  const data = await load(params.slug)
+  if (!data) return { title: 'Category not found' }
 
-  if (!category) {
-    return { title: 'Category not found — Harova' }
-  }
-
-  const title = `${categoryLabel(category)} — Harova`
-  const description = `${categoryLabel(category)} tools in the Harova directory.`
-
+  const title = data.category.label
+  const description = `${data.category.label} tools in the ${SITE_NAME} directory.`
+  const url = `${SITE_URL}/category/${params.slug}`
   return {
     title,
     description,
-    alternates: { canonical: `${SITE_URL}/category/${params.slug}` },
-    openGraph: {
-      title,
-      description,
-      url: `${SITE_URL}/category/${params.slug}`,
-      type: 'website',
-    },
+    alternates: { canonical: url },
+    openGraph: { title: `${title} — ${SITE_NAME}`, description, url, type: 'website' },
   }
 }
 
@@ -52,46 +40,28 @@ export default async function CategoryPage({
 }: {
   params: { slug: string }
 }) {
-  const entries = await getEntries()
-  const categories = allCategories(entries)
-  const category = categories.find((c) => categorySlug(c) === params.slug)
-
-  if (!category) {
-    notFound()
-  }
-
-  const filtered = entries.filter((e) =>
-    entryCategories(e).includes(category)
-  )
+  const data = await load(params.slug)
+  if (!data) notFound()
+  const { category, tools } = data
 
   return (
-    <div className="container">
-      <div className="page" style={{ maxWidth: 960 }}>
-        <div className="back-link">
-          <Link href="/">Browse</Link> / {categoryLabel(category)}
-        </div>
+    <>
+      <nav className="breadcrumb" aria-label="Breadcrumb">
+        <Link href="/">Browse</Link>
+        <span className="sep">/</span>
+        <span className="here">{category.label}</span>
+      </nav>
 
-        <h1>{categoryLabel(category)}</h1>
-        <div className="count">Showing {filtered.length} tools</div>
+      <h1>{category.label}</h1>
+      <p className="count" style={{ marginTop: 12 }}>
+        Showing {tools.length} {tools.length === 1 ? 'tool' : 'tools'}
+      </p>
 
-        <div className="filters">
-          {categories.map((c) => (
-            <Link
-              key={c}
-              href={`/category/${categorySlug(c)}`}
-              className={`filter-pill ${c === category ? 'active' : ''}`}
-            >
-              {categoryLabel(c)}
-            </Link>
-          ))}
-        </div>
-
-        <div className="grid">
-          {filtered.map((e) => (
-            <ToolCard key={e.id} entry={e} />
-          ))}
-        </div>
+      <div className="grid">
+        {tools.map((e) => (
+          <ToolCard key={e.id} entry={e} />
+        ))}
       </div>
-    </div>
+    </>
   )
 }

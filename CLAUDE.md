@@ -1,19 +1,20 @@
-# Harova — project context for Claude Code
+# Stackdesk (formerly Harova) — project context for Claude Code
 
 ## What this is
-Harova (harova.xyz) is a public software directory — a marketing-forward
-positioning tool for Ryoka's product ecosystem. It lists Ryoka's own
-products (Sorano, TWO Docs, Aegos Intel, Kira) alongside third-party
-tools, and is the public/promotional counterpart to Kiroka (which stays
-neutral and auth-gated).
+Stackdesk is a public software directory — a marketing-forward positioning
+tool for Ryoka's product ecosystem. It lists Ryoka's own products (Sorano,
+TWO Docs, Aegos Intel, Kira) alongside third-party tools, and is the
+public/promotional counterpart to Kiroka (which stays neutral and auth-gated).
+Site URL comes from one constant, `SITE_URL` in `src/app/lib/site.ts`
+(env `NEXT_PUBLIC_SITE_URL`, default https://stackdesk.work). Never hardcode it.
 
 ## Stack
 - Next.js 14 (App Router), TypeScript, deployed on Vercel
-- Repo: sillyledger/harova, deploys automatically on push to main
-- No test suite, no CMS — all content lives in Supabase (see below)
+- Repo: sillyledger/harova. Work on branches; main deploys on push.
+- No test suite, no CMS — all content lives in Ryoka OS (see below)
 
 ## Data — read this before touching anything
-Harova has no database of its own. Every page reads live from:
+Stackdesk has no database of its own. Every page reads live from:
 https://client.ryoka.xyz/api/public/directory
 
 This is Ryoka OS's public API, backed by Ryoka OS's Supabase project.
@@ -41,30 +42,35 @@ Kiroka keeps working unchanged. Always prefer `categories`, falling back
 to `[category]` only if `categories` is empty. Use `entryCategories()`
 from `src/app/lib/directory.ts` instead of re-deriving this inline.
 
-## Design system
-Don't introduce new colors, fonts, or spacing scales — everything lives
-in `src/app/globals.css` as CSS custom properties (`--bg`, `--text`,
-`--text-secondary`, `--border`, `--accent`, `--pill-active-bg`, etc.)
-plus reusable classes (`.card`, `.category-tag`, `.filter-pill`,
-`.section-label`, `.btn-primary`, `.btn-secondary`, `.page`). Fonts are
-DM Sans (headings/logo) and Plus Jakarta Sans (body), already loaded in
-`layout.tsx` — don't re-import.
+## Design system (dark, flat)
+Sharp corners, 1px borders, no shadows, no gradients. Tokens live in
+`src/app/globals.css` as CSS custom properties — don't add colours or sizes:
+- Colours: `--bg #1c1d21`, `--panel #141518`, `--line #2e3137`,
+  `--line-strong #42464e`, `--text #f2f2f0`, `--muted #9b9ea6`,
+  `--blue #7d97ff`, `--green #4fd98a`.
+- Fonts (next/font/google only, in `layout.tsx` — no <link> tags):
+  Fira Sans 500/600/700 = headings, tool names, wordmark;
+  Open Sans 400/500/600 = body; Reddit Mono 400/500/700 = sidebar + small labels.
+- Type scale: body 16px / line-height 1.75, labels 13px, ONE large title per
+  page. Cards use only 16px and 13px.
+- Layout: fixed 270px left sidebar (wordmark, numbered menu [1] Browse /
+  [2] Submit, Categories list with counts and a ">" on the active one); it
+  becomes a top bar + drawer under 900px. The category list is built from API
+  data (`buildCategoryList` in `lib/categoryList.ts`), also used by /submit.
+- Tool tiles: letter icon, name, ↗, one-liner, category tag(s). Whole tile
+  links via the `card-link-overlay` (z-index 1); inner links (↗, category tags)
+  need `position: relative; z-index: 2`. `MAX_TAGS = 2` plus a `+N` pill.
+- Tool page: back link, icon + name, one-liner, tags, "About <name>", "Similar
+  tools", sticky right panel (Visit website ↗, Claim / get verified →, Let us know →).
+- type `ryoka` is labelled "Made by us". Never show fake or invented data:
+  pricing / open-source tags and filters only appear if the API sends
+  `free_tier` / `open_source`; otherwise those filter segments are disabled.
 
-## Established patterns
-- Slugs: tool slugs are generated with a slugify + collision-safe suffix
-  in Ryoka OS on insert. Harova only ever reads `entry.slug`, never
-  generates one.
-- Card overlay pattern: cards use a full-bleed absolutely-positioned
-  `<a class="card-link-overlay">` (z-index 1) so the whole card links to
-  `/tool/[slug]`. Anything inside the card needing its own link (external
-  site icon, category tags) must be `position: relative; z-index: 2` or
-  its click gets swallowed by the overlay.
-- `MAX_TAGS = 2`: cards show the first 2 categories plus a `+N` overflow
-  pill with a title tooltip listing the rest.
-- Favicon fallback: `components/Favicon.tsx` does Google favicon →
-  Clearbit → colored letter tile, with a server-side SHA-256 check
-  (`api/favicon/route.ts`) to detect Google's generic placeholder image
-  (Google returns a placeholder image, not an error, for missing favicons).
+## Structure rules
+- Home, category and tool pages are server components that fetch on the server
+  (`getEntries()`); no `'use client'` fetching in useEffect. Search/filter is the
+  small client component `DirectoryBrowser`, which receives data as props.
+- Fetches use `next: { revalidate: 300 }`, never `cache: 'no-store'`.
 
 ## Conventions for new code
 - Shared logic goes in `src/app/lib/` (types, fetchers, slug/label
@@ -72,7 +78,7 @@ DM Sans (headings/logo) and Plus Jakarta Sans (body), already loaded in
   interface or a LABEL_OVERRIDES map into a third file, import it from
   `lib/` instead.
 - Shared UI goes in `src/app/components/`.
-- Full build must pass before a task is done: `npx next build`.
+- Run `npx next build` before finishing any task; it must pass.
 - Don't invent external URLs (e.g. for other Ryoka products) if you don't
   have them — leave a clearly marked placeholder instead of guessing a
   domain.

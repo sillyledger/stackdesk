@@ -1,16 +1,16 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  title: 'Contact — Harova',
-  description: 'Get in touch with the Harova team.',
+  title: 'Contact',
+  description: 'Get in touch with the Stackdesk team.',
 }
 export default function ContactPage() {
   return (
-    <div className="container page">
+    <div className="page">
       <a href="/" className="back-link">← Back to directory</a>
       <h1>Contact</h1>
       <p className="page-subtitle">We read every message.</p>
       <p>
-        Harova is a project by Ryoka. Whether you've spotted an error in a
+        Stackdesk is a project by Ryoka. Whether you've spotted an error in a
         listing, want your tool considered for the directory, or have a question
         about how the site works, the fastest way to reach us is email.
       </p>

@@ -1,34 +1,62 @@
 import type { Metadata } from 'next'
+import { Fira_Sans, Open_Sans, Reddit_Mono } from 'next/font/google'
 import './globals.css'
-import Nav from './nav'
+import Sidebar from './components/Sidebar'
 import Footer from './components/Footer'
+import { getEntries } from './lib/directory'
+import { buildCategoryList } from './lib/categoryList'
+import { SITE_NAME, SITE_URL, SITE_TAGLINE, SITE_DESCRIPTION } from './lib/site'
+
+const fira = Fira_Sans({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  variable: '--font-fira',
+  display: 'swap',
+})
+const open = Open_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-open',
+  display: 'swap',
+})
+const reddit = Reddit_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '700'],
+  variable: '--font-reddit',
+  adjustFontFallback: false,
+  display: 'swap',
+})
+
+const defaultTitle = `${SITE_NAME} — ${SITE_TAGLINE}`
 
 export const metadata: Metadata = {
-  title: 'Harova — Find the right tools for your stack',
-  description: 'A curated directory of software, services, and platforms — reviewed and organized.',
+  metadataBase: new URL(SITE_URL),
+  title: { default: defaultTitle, template: `%s — ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    siteName: SITE_NAME,
+    title: defaultTitle,
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    type: 'website',
+  },
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  const categories = buildCategoryList(await getEntries())
+
   return (
-    <html lang="en">
-      <head>
-        <link
-          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap"
-          rel="stylesheet"
-        />
-        <link
-          href="https://unpkg.com/@tabler/icons-webfont@latest/dist/tabler-icons.min.css"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="en" className={`${fira.variable} ${open.variable} ${reddit.variable}`}>
       <body>
-        <Nav />
-        {children}
-        <Footer />
+        <Sidebar categories={categories} name={SITE_NAME.toLowerCase()} />
+        <div className="shell-main">
+          <main className="content">{children}</main>
+          <Footer />
+        </div>
       </body>
     </html>
   )

@@ -1,13 +1,13 @@
-# Harova
+# Stackdesk
 
 **Find the right tools for your stack.**
 
-Harova is a curated software directory — the public, marketing-forward
+Stackdesk is a curated software directory — the public, marketing-forward
 positioning tool for the [Ryoka](https://ryoka.xyz) product ecosystem. It
 lists Ryoka's own products alongside third-party tools, organized by
 category, with a clean detail page for every listing.
 
-Live at [harova.xyz](https://harova.xyz).
+Live at [stackdesk.work](https://stackdesk.work).
 
 ## What it does
 

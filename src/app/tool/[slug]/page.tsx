@@ -1,24 +1,12 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import Favicon from '../../components/Favicon'
+import ToolIcon from '../../components/ToolIcon'
 import ToolCard from '../../components/ToolCard'
 import { getEntries, entryCategories } from '../../lib/directory'
 import { categoryLabel, categorySlug } from '../../lib/categories'
-
-const SITE_URL = 'https://harova.xyz'
-
-export const dynamic = 'force-dynamic'
-
-function TypeBadge({ type }: { type: string }) {
-  if (type === 'ryoka') {
-    return <span className="type-badge type-ryoka">Ryoka</span>
-  }
-  if (type === 'affiliate') {
-    return <span className="type-badge type-affiliate">Affiliate</span>
-  }
-  return null
-}
+import { entryFlags } from '../../lib/categoryList'
+import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from '../../lib/site'
 
 export async function generateMetadata({
   params,
@@ -27,25 +15,16 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const entries = await getEntries()
   const entry = entries.find((e) => e.slug === params.slug)
+  if (!entry) return { title: 'Tool not found' }
 
-  if (!entry) {
-    return { title: 'Tool not found — Harova' }
-  }
-
-  const title = `${entry.name} — Harova`
   const description =
-    entry.one_liner || `${entry.name} in the Harova software directory.`
-
+    entry.one_liner || `${entry.name} in the ${SITE_NAME} software directory.`
+  const url = `${SITE_URL}/tool/${entry.slug}`
   return {
-    title,
+    title: entry.name,
     description,
-    alternates: { canonical: `${SITE_URL}/tool/${entry.slug}` },
-    openGraph: {
-      title,
-      description,
-      url: `${SITE_URL}/tool/${entry.slug}`,
-      type: 'website',
-    },
+    alternates: { canonical: url },
+    openGraph: { title: `${entry.name} — ${SITE_NAME}`, description, url, type: 'website' },
   }
 }
 
@@ -56,18 +35,17 @@ export default async function ToolPage({
 }) {
   const entries = await getEntries()
   const entry = entries.find((e) => e.slug === params.slug)
-
-  if (!entry) {
-    notFound()
-  }
+  if (!entry) notFound()
 
   const cats = entryCategories(entry)
+  const flags = entryFlags(entry)
 
   const similar = entries
-    .filter((e) => {
-      if (e.slug === entry.slug) return false
-      return entryCategories(e).some((c) => cats.includes(c))
-    })
+    .filter(
+      (e) =>
+        e.slug !== entry.slug &&
+        entryCategories(e).some((c) => cats.includes(c))
+    )
     .slice(0, 6)
 
   const rel =
@@ -80,24 +58,28 @@ export default async function ToolPage({
     '@type': 'SoftwareApplication',
     name: entry.name,
     description: entry.long_description || entry.one_liner || undefined,
-    applicationCategory: entry.category || undefined,
+    applicationCategory: cats[0] || undefined,
     url: entry.url || undefined,
   }
 
-  const claimHref = `mailto:harova@ryoka.xyz?subject=${encodeURIComponent(
-    `Claim / verify: ${entry.name}`
-  )}&body=${encodeURIComponent(
-    `I'd like to claim and get verified as the owner of ${entry.name} on Harova.`
-  )}`
-
-  const reportHref = `mailto:harova@ryoka.xyz?subject=${encodeURIComponent(
-    `Correction: ${entry.name}`
-  )}&body=${encodeURIComponent(
+  const mailto = (subject: string, body: string) =>
+    `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+  const claimHref = mailto(
+    `Claim / verify: ${entry.name}`,
+    `I'd like to claim and get verified as the owner of ${entry.name} on ${SITE_NAME}.`
+  )
+  const reportHref = mailto(
+    `Correction: ${entry.name}`,
     `Something looks off on the ${entry.name} page:\n\n`
-  )}`
+  )
+
+  const paragraphs = (entry.long_description || '')
+    .split(/\n+/)
+    .map((p) => p.trim())
+    .filter(Boolean)
 
   return (
-    <div className="container">
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -105,164 +87,66 @@ export default async function ToolPage({
         }}
       />
 
-      <style>{`
-        .tool-layout {
-          display: grid;
-          grid-template-columns: minmax(0, 1fr) 280px;
-          gap: 40px;
-          align-items: start;
-          margin-top: 8px;
-        }
-        .tool-sidebar {
-          position: sticky;
-          top: 24px;
-        }
-        .tool-sidebar-card {
-          background: var(--card-bg);
-          border: 1px solid var(--border);
-          border-radius: 12px;
-          padding: 16px;
-        }
-        .tool-cta-primary {
-          display: block;
-          text-align: center;
-          width: 100%;
-          box-sizing: border-box;
-        }
-        .tool-cta-label {
-          font-size: 13px;
-          font-weight: 500;
-          color: var(--text);
-          margin-bottom: 2px;
-        }
-        .tool-cta-link {
-          font-size: 13px;
-          color: var(--accent);
-        }
-        .tool-cta-link:hover {
-          text-decoration: underline;
-        }
-        .tool-cta-divider {
-          border-top: 1px solid var(--border);
-          margin: 14px 0;
-        }
-        @media (max-width: 760px) {
-          .tool-layout {
-            grid-template-columns: 1fr;
-            gap: 28px;
-          }
-          .tool-sidebar {
-            position: static;
-            order: -1;
-          }
-        }
-      `}</style>
+      <Link href="/" className="back-link">← Back to directory</Link>
 
-      <div className="page" style={{ maxWidth: 960 }}>
-        <a className="back-link" href="/">
-          ← Back to directory
-        </a>
-
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '14px',
-            marginBottom: '16px',
-          }}
-        >
-          <Favicon url={entry.url} name={entry.name} size={52} />
-          <h1 style={{ marginBottom: 0 }}>{entry.name}</h1>
-        </div>
-
-        <p style={{ fontSize: '16px', marginBottom: '20px', maxWidth: '640px' }}>
-          {entry.one_liner || ''}
-        </p>
-
-        <div className="tool-layout">
-          <div className="tool-main">
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '10px',
-                marginBottom: '4px',
-                flexWrap: 'wrap',
-              }}
-            >
-              {cats.map((c) => (
-                <Link
-                  key={c}
-                  href={`/category/${categorySlug(c)}`}
-                  className="category-tag"
-                >
-                  {categoryLabel(c)}
-                </Link>
-              ))}
-              <TypeBadge type={entry.type} />
-            </div>
-
-            {entry.long_description && (
-              <>
-                <div className="section-label" style={{ marginTop: '40px' }}>
-                  About {entry.name}
-                </div>
-                <div style={{ maxWidth: '600px' }}>
-                  {entry.long_description
-                    .split(/\n+/)
-                    .map((para) => para.trim())
-                    .filter(Boolean)
-                    .map((para, i) => (
-                      <p key={i}>{para}</p>
-                    ))}
-                </div>
-              </>
-            )}
-
-            {similar.length > 0 && (
-              <>
-                <div className="section-label" style={{ marginTop: '48px' }}>
-                  Similar tools
-                </div>
-                <div className="grid">
-                  {similar.map((e) => (
-                    <ToolCard key={e.id} entry={e} />
-                  ))}
-                </div>
-              </>
-            )}
+      <div className="tool-layout">
+        <div>
+          <div className="tool-head">
+            <ToolIcon name={entry.name} large />
+            <h1>{entry.name}</h1>
           </div>
 
-          <aside className="tool-sidebar">
-            <div className="tool-sidebar-card">
-              {entry.url && (
-                <a
-                  className="btn-primary tool-cta-primary"
-                  href={entry.url}
-                  target="_blank"
-                  rel={rel}
-                >
-                  Visit website ↗
-                </a>
-              )}
+          <p className="tool-oneliner">{entry.one_liner || ''}</p>
 
-              <div className="tool-cta-divider" />
+          <div className="tag-row">
+            {cats.map((c) => (
+              <Link key={c} href={`/category/${categorySlug(c)}`} className="category-tag">
+                {categoryLabel(c)}
+              </Link>
+            ))}
+            {flags.free_tier && <span className="category-tag">Free tier</span>}
+            {flags.open_source && <span className="category-tag">Open source</span>}
+            {entry.type === 'ryoka' && <span className="label-made">Made by us</span>}
+            {entry.type === 'affiliate' && <span className="label-affiliate">Affiliate</span>}
+          </div>
 
-              <div className="tool-cta-label">Own this tool?</div>
-              <a className="tool-cta-link" href={claimHref}>
-                Claim / get verified →
-              </a>
+          {paragraphs.length > 0 && (
+            <section className="tool-about">
+              <div className="section-label">About {entry.name}</div>
+              {paragraphs.map((para, i) => (
+                <p key={i}>{para}</p>
+              ))}
+            </section>
+          )}
 
-              <div className="tool-cta-divider" />
-
-              <div className="tool-cta-label">Something look off?</div>
-              <a className="tool-cta-link" href={reportHref}>
-                Let us know →
-              </a>
-            </div>
-          </aside>
+          {similar.length > 0 && (
+            <section>
+              <div className="section-label">Similar tools</div>
+              <div className="grid">
+                {similar.map((e) => (
+                  <ToolCard key={e.id} entry={e} />
+                ))}
+              </div>
+            </section>
+          )}
         </div>
+
+        <aside className="tool-panel">
+          {entry.url && (
+            <>
+              <a className="btn-primary" href={entry.url} target="_blank" rel={rel}>
+                Visit website ↗
+              </a>
+              <div className="divider" />
+            </>
+          )}
+          <div className="panel-label">Own this tool?</div>
+          <a className="panel-link" href={claimHref}>Claim / get verified →</a>
+          <div className="divider" />
+          <div className="panel-label">Something look off?</div>
+          <a className="panel-link" href={reportHref}>Let us know →</a>
+        </aside>
       </div>
-    </div>
+    </>
   )
 }

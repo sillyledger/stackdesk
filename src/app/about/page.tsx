@@ -1,20 +1,20 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'About — Harova',
-  description: 'What Harova is, and how it relates to Ryoka.',
+  title: 'About',
+  description: 'What Stackdesk is, and how it relates to Ryoka.',
 }
 
 export default function AboutPage() {
   return (
-    <div className="container page">
+    <div className="page">
       <a href="/" className="back-link">← Back to directory</a>
 
-      <h1>About Harova</h1>
+      <h1>About Stackdesk</h1>
       <p className="page-subtitle">A curated directory of software, services, and platforms.</p>
 
       <p>
-        Harova is a public directory of tools worth knowing about — editors,
+        Stackdesk is a public directory of tools worth knowing about — editors,
         note apps, hosting, productivity software, and more — organized by
         category with quick, no-nonsense descriptions. The goal is simple: help
         you find the right tool for your stack without wading through noise.
@@ -22,7 +22,7 @@ export default function AboutPage() {
 
       <h2>How it relates to Ryoka</h2>
       <p>
-        Harova is a project by{' '}
+        Stackdesk is a project by{' '}
         <a href="https://ryoka.xyz" className="inline" target="_blank" rel="noopener noreferrer">Ryoka</a>.
         Some of the tools featured here are Ryoka's own products, and we surface
         them prominently — that's by design, and we think it's better to be

@@ -1,34 +1,34 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy — Harova',
-  description: 'What data Harova collects, and what it does not.',
+  title: 'Privacy Policy',
+  description: 'What data Stackdesk collects, and what it does not.',
 }
 
 export default function PrivacyPage() {
   return (
-    <div className="container page">
+    <div className="page">
       <a href="/" className="back-link">← Back to directory</a>
 
       <h1>Privacy Policy</h1>
       <p className="page-subtitle">Last updated: July 2026</p>
 
       <p>
-        Harova is a public software directory operated by Ryoka. We've built it
+        Stackdesk is a public software directory operated by Ryoka. We've built it
         to collect as little about you as possible. This policy explains what
         that means in practice.
       </p>
 
       <h2>What we don't collect</h2>
       <p>
-        Harova has no user accounts, no login, and no sign-up. We don't ask for
+        Stackdesk has no user accounts, no login, and no sign-up. We don't ask for
         your name, email, or any personal details to browse the directory, and
         we don't build profiles of visitors or sell data to anyone.
       </p>
 
       <h2>Server logs</h2>
       <p>
-        Harova is hosted on Vercel. Like most web hosts, Vercel automatically
+        Stackdesk is hosted on Vercel. Like most web hosts, Vercel automatically
         records standard technical information when you visit — such as your IP
         address, browser type, and the pages you request — for security and to
         keep the site running. This data is handled under Vercel's own privacy
@@ -39,7 +39,7 @@ export default function PrivacyPage() {
 
       <h2>Tool logos</h2>
       <p>
-        To display logos for the tools we list, Harova loads favicon images from
+        To display logos for the tools we list, Stackdesk loads favicon images from
         Google's public favicon service. This means your browser sends a request
         to Google to fetch those images, which Google may log under its own
         privacy practices. We don't send Google any information about you beyond
@@ -48,7 +48,7 @@ export default function PrivacyPage() {
 
       <h2>Links to other sites</h2>
       <p>
-        Harova links out to third-party tools and services. Some of these are
+        Stackdesk links out to third-party tools and services. Some of these are
         affiliate links — see our{' '}
         <a href="/affiliate-disclosure" className="inline">Affiliate Disclosure</a>.
         Once you click through to another site, that site's own privacy policy
@@ -58,15 +58,15 @@ export default function PrivacyPage() {
 
       <h2>Analytics</h2>
       <p>
-        Harova does not currently use third-party analytics or advertising
+        Stackdesk does not currently use third-party analytics or advertising
         trackers beyond the standard hosting logs described above. If this
         changes, we'll update this policy.
       </p>
 
       <h2>Cookies</h2>
       <p>
-        Harova does not set its own tracking cookies. Third-party sites you
-        click through to may set their own cookies once you leave Harova.
+        Stackdesk does not set its own tracking cookies. Third-party sites you
+        click through to may set their own cookies once you leave Stackdesk.
       </p>
 
       <h2>Changes to this policy</h2>

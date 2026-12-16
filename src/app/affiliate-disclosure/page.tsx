@@ -1,20 +1,20 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Affiliate Disclosure — Harova',
-  description: 'How Harova uses affiliate links and how that affects what you see.',
+  title: 'Affiliate Disclosure',
+  description: 'How Stackdesk uses affiliate links and how that affects what you see.',
 }
 
 export default function AffiliateDisclosurePage() {
   return (
-    <div className="container page">
+    <div className="page">
       <a href="/" className="back-link">← Back to directory</a>
 
       <h1>Affiliate Disclosure</h1>
       <p className="page-subtitle">Last updated: July 2026</p>
 
       <p>
-        Harova is a directory of software and services operated by Ryoka. Some
+        Stackdesk is a directory of software and services operated by Ryoka. Some
         of the links on this site are affiliate links. This page explains what
         that means for you.
       </p>
@@ -22,7 +22,7 @@ export default function AffiliateDisclosurePage() {
       <h2>What affiliate links are</h2>
       <p>
         An affiliate link is a referral link. If you click one and go on to sign
-        up for or purchase a product, Harova may earn a commission from that
+        up for or purchase a product, Stackdesk may earn a commission from that
         company — at no additional cost to you. The price you pay is the same
         whether you use our link or go to the product directly.
       </p>
@@ -49,7 +49,7 @@ export default function AffiliateDisclosurePage() {
       <h2>Why we use them</h2>
       <p>
         Affiliate commissions help cover the cost of running and maintaining
-        Harova. They let us keep the directory free to browse, with no paywalls
+        Stackdesk. They let us keep the directory free to browse, with no paywalls
         and no paid placement for sale.
       </p>
 

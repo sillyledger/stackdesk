@@ -21,7 +21,7 @@ export function entryCategories(entry: DirectoryEntry): string[] {
 
 export async function getEntries(): Promise<DirectoryEntry[]> {
   try {
-    const res = await fetch(API_URL, { cache: 'no-store' })
+    const res = await fetch(API_URL, { next: { revalidate: 300 } })
     if (!res.ok) return []
     const data = await res.json()
     if (!Array.isArray(data)) return []
