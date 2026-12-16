@@ -52,6 +52,7 @@ export default function CreatorPage() {
         src="https://www.indiehacker.blog/Pieter-Borremans-founder.jpeg"
         alt="Pieter Borremans, founder of Ryoka and creator of Stackdesk"
         className="creator-photo"
+        decoding="async"
         width={96}
         height={96}
       />

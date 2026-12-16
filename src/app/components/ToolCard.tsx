@@ -43,6 +43,7 @@ export default function ToolCard({ entry }: { entry: DirectoryEntry }) {
           <Link
             key={c}
             href={`/category/${categorySlug(c)}`}
+            prefetch={false}
             className="category-tag"
           >
             {categoryLabel(c)}

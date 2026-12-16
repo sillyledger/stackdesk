@@ -4,6 +4,10 @@ import { createHash } from 'crypto'
 export const dynamic = 'force-dynamic'
 
 const SIZE = 64
+const MISS_CACHE_CONTROL =
+  'public, max-age=86400, s-maxage=86400, stale-while-revalidate=86400'
+const CACHE_CONTROL =
+  'public, max-age=86400, s-maxage=2592000, stale-while-revalidate=604800'
 const HOSTNAME_PATTERN = /^[a-z0-9.-]+\.[a-z]{2,}$/i
 // A domain that will never have an indexed favicon — used purely to learn
 // what Google's "no favicon found" placeholder image looks like right now.
@@ -68,7 +72,7 @@ export async function GET(request: NextRequest) {
   if (isGenericPlaceholder) {
     return new NextResponse(null, {
       status: 404,
-      headers: { 'Cache-Control': 'public, max-age=86400' },
+      headers: { 'Cache-Control': MISS_CACHE_CONTROL },
     })
   }
 
@@ -78,7 +82,7 @@ export async function GET(request: NextRequest) {
     )}&sz=${SIZE}`,
     {
       status: 302,
-      headers: { 'Cache-Control': 'public, max-age=86400' },
+      headers: { 'Cache-Control': CACHE_CONTROL },
     }
   )
 }

@@ -8,6 +8,10 @@ import { categoryLabel, categorySlug } from '../../lib/categories'
 import { entryFlags } from '../../lib/categoryList'
 import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from '../../lib/site'
 
+export async function generateStaticParams() {
+  return (await getEntries()).map((e) => ({ slug: e.slug }))
+}
+
 export async function generateMetadata({
   params,
 }: {

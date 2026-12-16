@@ -6,6 +6,10 @@ import { getEntries, entryCategories } from '../../lib/directory'
 import { buildCategoryList } from '../../lib/categoryList'
 import { SITE_NAME, SITE_URL } from '../../lib/site'
 
+export async function generateStaticParams() {
+  return buildCategoryList(await getEntries()).map((c) => ({ slug: c.slug }))
+}
+
 async function load(slug: string) {
   const entries = await getEntries()
   const category = buildCategoryList(entries).find((c) => c.slug === slug)

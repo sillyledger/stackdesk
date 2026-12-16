@@ -9,19 +9,19 @@ import { SITE_NAME, SITE_URL, SITE_TAGLINE, SITE_DESCRIPTION } from './lib/site'
 
 const fira = Fira_Sans({
   subsets: ['latin'],
-  weight: ['500', '600', '700'],
+  weight: ['600', '700'],
   variable: '--font-fira',
   display: 'swap',
 })
 const open = Open_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
+  weight: ['400', '600'],
   variable: '--font-open',
   display: 'swap',
 })
 const reddit = Reddit_Mono({
   subsets: ['latin'],
-  weight: ['400', '500', '700'],
+  weight: ['400'],
   variable: '--font-reddit',
   adjustFontFallback: false,
   display: 'swap',

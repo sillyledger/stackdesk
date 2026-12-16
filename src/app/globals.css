@@ -78,6 +78,7 @@ button { cursor: pointer; background: none; border: 0; }
 }
 .sidebar-cats a:hover, .sidebar-cats a.active { color: var(--text); }
 .cat-marker { width: 10px; color: var(--blue); flex: none; }
+.sidebar-cats a.active .cat-marker::before { content: '>'; }
 .cat-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cat-count { color: var(--muted); }
 .sidebar-cats a.active .cat-count { color: var(--text); }
