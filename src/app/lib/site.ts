@@ -1,7 +1,7 @@
 export const SITE_NAME = 'Stackdesk'
-// Live domain. Switch via NEXT_PUBLIC_SITE_URL once stackdesk.work is connected.
+// Single source for absolute URLs. Override with NEXT_PUBLIC_SITE_URL.
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://harova.xyz'
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://stackdesk.work'
 ).replace(/\/+$/, '')
 export const SITE_TAGLINE = 'Find the right tools for your stack'
 export const SITE_DESCRIPTION =

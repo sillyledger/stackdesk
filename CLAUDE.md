@@ -6,7 +6,7 @@ tool for Ryoka's product ecosystem. It lists Ryoka's own products (Sorano,
 TWO Docs, Aegos Intel, Kira) alongside third-party tools, and is the
 public/promotional counterpart to Kiroka (which stays neutral and auth-gated).
 Site URL comes from one constant, `SITE_URL` in `src/app/lib/site.ts`
-(env `NEXT_PUBLIC_SITE_URL`, default https://harova.xyz until stackdesk.work is connected). Never hardcode it.
+(env `NEXT_PUBLIC_SITE_URL`, default https://stackdesk.work). Never hardcode it.
 
 ## Stack
 - Next.js 14 (App Router), TypeScript, deployed on Vercel
