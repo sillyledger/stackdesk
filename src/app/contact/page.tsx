@@ -16,7 +16,7 @@ export default function ContactPage() {
         about how the site works, the fastest way to reach us is email.
       </p>
       <p>
-        <a href="mailto:harova@ryoka.xyz" className="inline">harova@ryoka.xyz</a>
+        <a href="mailto:p@point7.be" className="inline">p@point7.be</a>
       </p>
       <h2>Suggesting a tool</h2>
       <p>

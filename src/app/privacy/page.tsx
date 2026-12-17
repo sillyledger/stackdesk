@@ -79,7 +79,7 @@ export default function PrivacyPage() {
       <h2>Contact</h2>
       <p>
         Questions about privacy? Email us at{' '}
-        <a href="mailto:harova@ryoka.xyz" className="inline">harova@ryoka.xyz</a>.
+        <a href="mailto:p@point7.be" className="inline">p@point7.be</a>.
       </p>
     </div>
   )

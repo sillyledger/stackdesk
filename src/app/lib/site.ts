@@ -9,5 +9,4 @@ export const SITE_TAGLINE = 'Find the right tools for your stack'
 export const SITE_DESCRIPTION =
   'A curated directory of software, services, and platforms, reviewed and organized.'
 
-// Existing Ryoka mailbox. Swap here once a stackdesk address exists.
-export const CONTACT_EMAIL = 'harova@ryoka.xyz'
+export const CONTACT_EMAIL = 'p@point7.be'

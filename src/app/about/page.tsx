@@ -33,9 +33,11 @@ export default function AboutPage() {
 
       <h2>How entries work</h2>
       <p>
-        We don't do star ratings or paid placement. Entries are either tools we
-        build, tools we recommend, or tools we've included for coverage. Where a
-        link is an affiliate link, we say so. See our{' '}
+        We don&apos;t do star ratings. Paid placement is limited to one clearly
+        labelled sponsor card, and no payment changes how tools are ordered or
+        ranked. We plan to charge a one-time fee to list a tool. Entries are
+        either tools we build, tools we recommend, or tools we&apos;ve included
+        for coverage. Where a link is an affiliate link, we say so. See our{' '}
         <a href="/affiliate-disclosure" className="inline">affiliate disclosure</a>{' '}
         for details.
       </p>
@@ -43,7 +45,7 @@ export default function AboutPage() {
       <h2>Contact</h2>
       <p>
         Questions, corrections, or want your tool listed? Email us at{' '}
-        <a href="mailto:harova@ryoka.xyz" className="inline">harova@ryoka.xyz</a>.
+        <a href="mailto:p@point7.be" className="inline">p@point7.be</a>.
       </p>
     </div>
   )

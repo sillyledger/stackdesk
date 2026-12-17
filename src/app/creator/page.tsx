@@ -111,7 +111,7 @@ export default function CreatorPage() {
       <h2>Get in touch</h2>
       <p>
         Reach Pieter and the Stackdesk team at{' '}
-        <a href="mailto:harova@ryoka.xyz" className="inline">harova@ryoka.xyz</a>.
+        <a href="mailto:p@point7.be" className="inline">p@point7.be</a>.
       </p>
     </div>
   )

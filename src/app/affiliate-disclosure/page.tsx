@@ -58,7 +58,7 @@ export default function AffiliateDisclosurePage() {
       <p>
         If anything here is unclear, or you'd like to know whether a specific
         link is an affiliate link, email us at{' '}
-        <a href="mailto:harova@ryoka.xyz" className="inline">harova@ryoka.xyz</a>.
+        <a href="mailto:p@point7.be" className="inline">p@point7.be</a>.
       </p>
     </div>
   )
