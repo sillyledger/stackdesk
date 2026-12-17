@@ -10,6 +10,7 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: Item['ch
   { path: '', priority: 1.0, changeFrequency: 'daily' },
   { path: '/categories', priority: 0.8, changeFrequency: 'daily' },
   { path: '/submit', priority: 0.5, changeFrequency: 'monthly' },
+  { path: '/advertise', priority: 0.5, changeFrequency: 'monthly' },
   { path: '/about', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/creator', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/contact', priority: 0.5, changeFrequency: 'yearly' },

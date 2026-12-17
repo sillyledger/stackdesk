@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import ToolCard from '../../components/ToolCard'
+import RailLayout from '../../components/RailLayout'
 import { getEntries, entryCategories } from '../../lib/directory'
 import { buildCategoryList } from '../../lib/categoryList'
 import { SITE_NAME, SITE_URL } from '../../lib/site'
@@ -49,7 +50,7 @@ export default async function CategoryPage({
   const { category, tools } = data
 
   return (
-    <>
+    <RailLayout>
       <nav className="breadcrumb" aria-label="Breadcrumb">
         <Link href="/">Browse</Link>
         <span className="sep">/</span>
@@ -66,6 +67,6 @@ export default async function CategoryPage({
           <ToolCard key={e.id} entry={e} />
         ))}
       </div>
-    </>
+    </RailLayout>
   )
 }

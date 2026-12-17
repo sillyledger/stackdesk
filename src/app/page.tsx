@@ -1,4 +1,5 @@
 import DirectoryBrowser from './components/DirectoryBrowser'
+import RailLayout from './components/RailLayout'
 import { getEntries } from './lib/directory'
 import { SITE_TAGLINE } from './lib/site'
 
@@ -11,7 +12,7 @@ export default async function Home() {
   ]
 
   return (
-    <>
+    <RailLayout>
       <div className="hero">
         <h1>{SITE_TAGLINE}</h1>
         <p>
@@ -20,6 +21,6 @@ export default async function Home() {
         </p>
       </div>
       <DirectoryBrowser entries={ordered} />
-    </>
+    </RailLayout>
   )
 }

@@ -3,6 +3,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import ToolIcon from '../../components/ToolIcon'
 import ToolCard from '../../components/ToolCard'
+import RailLayout from '../../components/RailLayout'
+import SponsorCard from '../../components/SponsorCard'
 import { getEntries, entryCategories } from '../../lib/directory'
 import { categoryLabel, categorySlug } from '../../lib/categories'
 import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from '../../lib/site'
@@ -91,8 +93,28 @@ export default async function ToolPage({
 
       <Link href="/" className="back-link">← Back to directory</Link>
 
-      <div className="tool-layout">
-        <div>
+      <RailLayout
+        rail={
+          <>
+          <div className="tool-panel">
+            {entry.url && (
+              <>
+                <a className="btn-primary" href={entry.url} target="_blank" rel={rel}>
+                  Visit website ↗
+                </a>
+                <div className="divider" />
+              </>
+            )}
+            <div className="panel-label">Own this tool?</div>
+            <a className="panel-link" href={claimHref}>Claim / get verified →</a>
+            <div className="divider" />
+            <div className="panel-label">Something look off?</div>
+            <a className="panel-link" href={reportHref}>Let us know →</a>
+          </div>
+            <SponsorCard />
+          </>
+        }
+      >
           <div className="tool-head">
             <ToolIcon name={entry.name} large />
             <h1>{entry.name}</h1>
@@ -129,24 +151,7 @@ export default async function ToolPage({
               </div>
             </section>
           )}
-        </div>
-
-        <aside className="tool-panel">
-          {entry.url && (
-            <>
-              <a className="btn-primary" href={entry.url} target="_blank" rel={rel}>
-                Visit website ↗
-              </a>
-              <div className="divider" />
-            </>
-          )}
-          <div className="panel-label">Own this tool?</div>
-          <a className="panel-link" href={claimHref}>Claim / get verified →</a>
-          <div className="divider" />
-          <div className="panel-label">Something look off?</div>
-          <a className="panel-link" href={reportHref}>Let us know →</a>
-        </aside>
-      </div>
+      </RailLayout>
     </>
   )
 }

@@ -3,12 +3,14 @@ import { SITE_NAME } from '../lib/site'
 export default function Footer() {
   return (
     <footer className="site-footer">
+      <div className="wrap">
       <div className="footer-grid">
         <div className="footer-col">
           <div className="section-label">{SITE_NAME}</div>
           <a href="/">Browse</a>
           <a href="/categories">Categories</a>
           <a href="/submit">Submit a tool</a>
+          <a href="/advertise">Advertise</a>
           <a href="/contact">Contact</a>
         </div>
         <div className="footer-col">
@@ -29,6 +31,7 @@ export default function Footer() {
         </div>
       </div>
       <p className="footer-note">{SITE_NAME} — a Ryoka project</p>
+      </div>
     </footer>
   )
 }

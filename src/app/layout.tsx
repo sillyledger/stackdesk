@@ -54,7 +54,7 @@ export default async function RootLayout({
       <body>
         <Sidebar categories={categories} name={SITE_NAME.toLowerCase()} />
         <div className="shell-main">
-          <main className="content">{children}</main>
+          <main className="content"><div className="wrap">{children}</div></main>
           <Footer />
         </div>
       </body>
