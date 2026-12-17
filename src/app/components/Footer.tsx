@@ -1,3 +1,4 @@
+import Point7 from './Point7'
 import { SITE_NAME } from '../lib/site'
 
 export default function Footer() {
@@ -22,15 +23,14 @@ export default function Footer() {
           <a href="/affiliate-disclosure">Affiliate disclosure</a>
         </div>
         <div className="footer-col">
-          <div className="section-label">Built by Ryoka</div>
-          <a href="https://www.two.so" target="_blank" rel="noopener noreferrer">TWO Docs</a>
-          <a href="https://www.kiroka.xyz" target="_blank" rel="noopener noreferrer">Kiroka Free Subscription Tracker</a>
-          <a href="https://www.liyo.dev" target="_blank" rel="noopener noreferrer">Liyo Developer Shelf</a>
-          <a href="https://www.sorano.space" target="_blank" rel="noopener noreferrer">Sorano Public Roadmap</a>
-          <a href="https://www.indiehacker.blog" target="_blank" rel="noopener noreferrer">Indie Hacker Blog</a>
+          <div className="section-label">Built by Point7</div>
+          <a href="https://two.so" target="_blank" rel="noopener noreferrer">TWO Docs</a>
+          <a href="https://studybrew.co" target="_blank" rel="noopener noreferrer">Study Brew</a>
+          <a href="https://sourtoast.xyz" target="_blank" rel="noopener noreferrer">SourToast</a>
+          <a href="https://sorano.space" target="_blank" rel="noopener noreferrer">Sorano</a>
         </div>
       </div>
-      <p className="footer-note">{SITE_NAME} — a Ryoka project</p>
+      <p className="footer-note">{SITE_NAME}, a <Point7 /> project</p>
       </div>
     </footer>
   )

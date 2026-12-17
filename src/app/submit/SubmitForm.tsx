@@ -81,7 +81,7 @@ export default function SubmitForm({
     return (
       <div className="page">
         <a href="/" className="back-link">← Back to directory</a>
-        <h1>Thanks — got it</h1>
+        <h1>Thanks, got it</h1>
         <p className="page-subtitle">One more thing before it's live.</p>
         <p>
           <strong>{name}</strong> is now in the review queue. We check every
@@ -132,7 +132,7 @@ export default function SubmitForm({
           <label className="form-label" htmlFor="shortDescription">
             Short description
             <span className="form-hint">
-              {shortDescription.length}/{SHORT_DESCRIPTION_LIMIT} — shown on the directory card
+              {shortDescription.length}/{SHORT_DESCRIPTION_LIMIT}, shown on the directory card
             </span>
           </label>
           <input
@@ -179,7 +179,7 @@ export default function SubmitForm({
           <label className="form-label">
             Categories
             <span className="form-hint">
-              pick up to 3 — the first one you pick is the primary category
+              pick up to 3, and the first one you pick is the primary category
             </span>
           </label>
           <div className="form-pills">

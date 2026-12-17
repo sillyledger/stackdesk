@@ -1,3 +1,4 @@
+import Point7 from '../components/Point7'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -14,7 +15,7 @@ export default function PrivacyPage() {
       <p className="page-subtitle">Last updated: July 2026</p>
 
       <p>
-        Stackdesk is a public software directory operated by Ryoka. We've built it
+        Stackdesk is a public software directory operated by <Point7 />. We've built it
         to collect as little about you as possible. This policy explains what
         that means in practice.
       </p>
@@ -29,8 +30,8 @@ export default function PrivacyPage() {
       <h2>Server logs</h2>
       <p>
         Stackdesk is hosted on Vercel. Like most web hosts, Vercel automatically
-        records standard technical information when you visit — such as your IP
-        address, browser type, and the pages you request — for security and to
+        records standard technical information when you visit, such as your IP
+        address, browser type, and the pages you request, for security and to
         keep the site running. This data is handled under Vercel's own privacy
         practices. See{' '}
         <a href="https://vercel.com/legal/privacy-policy" className="inline" target="_blank" rel="noopener noreferrer">Vercel's Privacy Policy</a>{' '}
@@ -49,7 +50,7 @@ export default function PrivacyPage() {
       <h2>Links to other sites</h2>
       <p>
         Stackdesk links out to third-party tools and services. Some of these are
-        affiliate links — see our{' '}
+        affiliate links. See our{' '}
         <a href="/affiliate-disclosure" className="inline">Affiliate Disclosure</a>.
         Once you click through to another site, that site's own privacy policy
         and cookies apply. We have no control over how those sites handle your

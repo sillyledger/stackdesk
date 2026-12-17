@@ -1,10 +1,11 @@
-import { SITE_URL } from '../lib/site'
+import Point7 from '../components/Point7'
+import { PARENT_NAME, PARENT_URL, SITE_URL } from '../lib/site'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'About the Creator — Pieter Borremans',
+  title: 'About the Creator: Pieter Borremans',
   description:
-    'Stackdesk was created by Pieter Borremans, founder of Ryoka, maker of Sorano, Aegos Intel, TWO Docs, Kira, Kiroka, and other micro-SaaS software. He is also a blogger and writer on Indiehacker.blog.',
+    'Stackdesk was created by Pieter Borremans, founder of Point7, maker of Sorano, Aegos Intel, TWO Docs, Kira, Kiroka, and other micro-SaaS software. He is also a blogger and writer on Indiehacker.blog.',
 }
 
 // ─── Person schema (JSON-LD) ───
@@ -18,17 +19,17 @@ const personSchema = {
   image: 'https://www.indiehacker.blog/Pieter-Borremans-founder.jpeg',
   jobTitle: 'Founder',
   description:
-    'Founder of Ryoka and maker of Sorano, Aegos Intel, TWO Docs, Kira, Kiroka, and other micro-SaaS software. Writer and blogger on Indiehacker.blog, based between Taiwan and London.',
+    'Founder of Point7 and maker of Sorano, Aegos Intel, TWO Docs, Kira, Kiroka, and other micro-SaaS software. Writer and blogger on Indiehacker.blog, based between Taiwan and London.',
   worksFor: {
     '@type': 'Organization',
-    name: 'Ryoka',
-    url: 'https://ryoka.xyz',
+    name: PARENT_NAME,
+    url: PARENT_URL,
   },
   sameAs: [
     'https://pieter.tw',
     'https://www.indiehacker.blog',
     'https://pieterborremans.com',
-    'https://ryoka.xyz',
+    PARENT_URL,
     'https://github.com/sillyledger',
     'https://www.linkedin.com/in/pieter-borremans/',
     'https://www.youtube.com/@pieterborremans',
@@ -50,7 +51,7 @@ export default function CreatorPage() {
 
       <img
         src="https://www.indiehacker.blog/Pieter-Borremans-founder.jpeg"
-        alt="Pieter Borremans, founder of Ryoka and creator of Stackdesk"
+        alt="Pieter Borremans, founder of Point7 and creator of Stackdesk"
         className="creator-photo"
         decoding="async"
         width={96}
@@ -62,8 +63,7 @@ export default function CreatorPage() {
 
       <p>
         Stackdesk was created by <strong>Pieter Borremans</strong>, founder of{' '}
-        <a href="https://ryoka.xyz" className="inline" target="_blank" rel="noopener noreferrer">Ryoka</a>{' '}
-        — an umbrella and permanent-capital company that builds, acquires, and
+        <Point7 />, an umbrella and permanent-capital company that builds, acquires, and
         invests in software and other assets for the long term.
       </p>
 
@@ -77,10 +77,10 @@ export default function CreatorPage() {
       <h2>Things Pieter has built</h2>
       <p>
         Alongside Stackdesk, Pieter is the maker of a range of micro-SaaS products
-        under and around Ryoka, including:
+        under and around Point7, including:
       </p>
       <ul>
-        <li><strong>Ryoka</strong> — the parent company and operating system tying it all together.</li>
+        <li><strong>Point7</strong>: the parent company and operating system tying it all together.</li>
         <li><strong>Sorano</strong></li>
         <li><strong>Aegos Intel</strong></li>
         <li><strong>TWO Docs</strong></li>
@@ -93,8 +93,8 @@ export default function CreatorPage() {
       <p>
         Pieter is also a blogger and writer, publishing on{' '}
         <a href="https://www.indiehacker.blog" className="inline" target="_blank" rel="noopener noreferrer">Indiehacker.blog</a>{' '}
-        about the psychological and emotional side of building software alone —
-        not just tactics and revenue. You can find more of his work at{' '}
+        about the psychological and emotional side of building software alone, not
+        just tactics and revenue. You can find more of his work at{' '}
         <a href="https://pieter.tw" className="inline" target="_blank" rel="noopener noreferrer">pieter.tw</a> and{' '}
         <a href="https://pieterborremans.com" className="inline" target="_blank" rel="noopener noreferrer">pieterborremans.com</a>.
       </p>

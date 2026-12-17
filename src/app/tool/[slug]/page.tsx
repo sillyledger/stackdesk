@@ -29,7 +29,7 @@ export async function generateMetadata({
     title: entry.name,
     description,
     alternates: { canonical: url },
-    openGraph: { title: `${entry.name} — ${SITE_NAME}`, description, url, type: 'website' },
+    openGraph: { title: `${entry.name}: ${SITE_NAME}`, description, url, type: 'website' },
   }
 }
 

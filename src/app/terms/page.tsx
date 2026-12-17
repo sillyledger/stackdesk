@@ -1,3 +1,4 @@
+import Point7 from '../components/Point7'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -14,7 +15,7 @@ export default function TermsPage() {
       <p className="page-subtitle">Last updated: July 2026</p>
 
       <p>
-        Stackdesk is a public software directory operated by Ryoka. By accessing or
+        Stackdesk is a public software directory operated by <Point7 />. By accessing or
         using the site, you agree to these terms. If you don't agree, please
         don't use the site.
       </p>
@@ -50,7 +51,7 @@ export default function TermsPage() {
 
       <h2>Limitation of liability</h2>
       <p>
-        To the fullest extent permitted by law, Ryoka and Stackdesk are not liable
+        To the fullest extent permitted by law, <Point7 /> and Stackdesk are not liable
         for any loss or damage arising from your use of the site or from any
         tool, service, or website you access through it. This includes decisions
         you make based on information found on Stackdesk.
@@ -58,11 +59,11 @@ export default function TermsPage() {
 
       <h2>Intellectual property</h2>
       <p>
-        The Stackdesk name, design, and original content are the property of Ryoka.
+        The Stackdesk name, design, and original content are the property of <Point7 />.
         Product names, logos, and trademarks belonging to the tools we list
         remain the property of their respective owners, and their appearance
         here does not imply any affiliation with or endorsement by them, except
-        where a tool is a Ryoka product.
+        where a tool is a <Point7 /> product.
       </p>
 
       <h2>Acceptable use</h2>

@@ -1,3 +1,4 @@
+import Point7 from '../components/Point7'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -14,7 +15,7 @@ export default function AffiliateDisclosurePage() {
       <p className="page-subtitle">Last updated: July 2026</p>
 
       <p>
-        Stackdesk is a directory of software and services operated by Ryoka. Some
+        Stackdesk is a directory of software and services operated by <Point7 />. Some
         of the links on this site are affiliate links. This page explains what
         that means for you.
       </p>
@@ -23,7 +24,7 @@ export default function AffiliateDisclosurePage() {
       <p>
         An affiliate link is a referral link. If you click one and go on to sign
         up for or purchase a product, Stackdesk may earn a commission from that
-        company — at no additional cost to you. The price you pay is the same
+        company, at no additional cost to you. The price you pay is the same
         whether you use our link or go to the product directly.
       </p>
 
@@ -40,7 +41,7 @@ export default function AffiliateDisclosurePage() {
         Affiliate relationships do not determine whether a tool is listed, and
         they do not buy a better position in our directory. Tools are included
         because we build them, recommend them, or think they're worth knowing
-        about. Ryoka's own products are featured prominently — that's a
+        about. <Point7 />&apos;s own products are featured prominently. That's a
         deliberate editorial choice, separate from any affiliate arrangement,
         and it's noted on our{' '}
         <a href="/about" className="inline">About page</a>.

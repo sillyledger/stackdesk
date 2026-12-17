@@ -27,11 +27,11 @@ const reddit = Reddit_Mono({
   display: 'swap',
 })
 
-const defaultTitle = `${SITE_NAME} — ${SITE_TAGLINE}`
+const defaultTitle = `${SITE_NAME}: ${SITE_TAGLINE}`
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: defaultTitle, template: `%s — ${SITE_NAME}` },
+  title: { default: defaultTitle, template: `%s: ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
   openGraph: {
     siteName: SITE_NAME,

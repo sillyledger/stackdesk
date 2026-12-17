@@ -1,3 +1,4 @@
+import Point7 from '../components/Point7'
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Contact',
@@ -10,7 +11,7 @@ export default function ContactPage() {
       <h1>Contact</h1>
       <p className="page-subtitle">We read every message.</p>
       <p>
-        Stackdesk is a project by Ryoka. Whether you've spotted an error in a
+        Stackdesk is a project by <Point7 />. Whether you've spotted an error in a
         listing, want your tool considered for the directory, or have a question
         about how the site works, the fastest way to reach us is email.
       </p>
@@ -21,13 +22,13 @@ export default function ContactPage() {
       <p>
         Want a tool listed? Use the{' '}
         <a href="/submit" className="inline">Submit a tool</a>{' '}
-        page — takes a couple minutes. We can't promise every submission makes
+        page. It takes a couple minutes. We can't promise every submission makes
         it in, but we review all of them.
       </p>
       <h2>Corrections</h2>
       <p>
-        If a listing is out of date or wrong — changed pricing, a dead link, a
-        description that no longer fits — let us know and we'll fix it. Include
+        If a listing is out of date or wrong, such as changed pricing, a dead link, or a
+        description that no longer fits, let us know and we'll fix it. Include
         the tool name and what's off.
       </p>
       <h2>Affiliate &amp; editorial questions</h2>

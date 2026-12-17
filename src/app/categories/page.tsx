@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: `${SITE_URL}/categories` },
   openGraph: {
-    title: `${title} — ${SITE_NAME}`,
+    title: `${title}: ${SITE_NAME}`,
     description,
     url: `${SITE_URL}/categories`,
     type: 'website',

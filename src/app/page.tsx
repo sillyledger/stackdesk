@@ -5,7 +5,7 @@ import { SITE_TAGLINE } from './lib/site'
 
 export default async function Home() {
   const entries = await getEntries()
-  // Ryoka's own products first, otherwise API order.
+  // The parent company's own products first, otherwise API order.
   const ordered = [
     ...entries.filter((e) => e.type === 'ryoka'),
     ...entries.filter((e) => e.type !== 'ryoka'),
@@ -16,7 +16,7 @@ export default async function Home() {
       <div className="hero">
         <h1>{SITE_TAGLINE}</h1>
         <p>
-          A curated directory of software, services, and platforms — reviewed
+          A curated directory of software, services, and platforms, reviewed
           and organized.
         </p>
       </div>

@@ -1,5 +1,5 @@
 // Only for categories that want a shorter/friendlier label than their raw
-// value. Anything not listed here just displays as its raw category string —
+// value. Anything not listed here just displays as its raw category string,
 // so a brand-new category always shows up, it just won't be "prettified"
 // until someone adds an override for it.
 export const LABEL_OVERRIDES: Record<string, string> = {

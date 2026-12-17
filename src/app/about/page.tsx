@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
+import Point7 from '../components/Point7'
 
 export const metadata: Metadata = {
   title: 'About',
-  description: 'What Stackdesk is, and how it relates to Ryoka.',
+  description: 'What Stackdesk is, and how it relates to Point7.',
 }
 
 export default function AboutPage() {
@@ -14,18 +15,18 @@ export default function AboutPage() {
       <p className="page-subtitle">A curated directory of software, services, and platforms.</p>
 
       <p>
-        Stackdesk is a public directory of tools worth knowing about — editors,
-        note apps, hosting, productivity software, and more — organized by
+        Stackdesk is a public directory of tools worth knowing about, including editors,
+        note apps, hosting, productivity software, and more, organized by
         category with quick, no-nonsense descriptions. The goal is simple: help
         you find the right tool for your stack without wading through noise.
       </p>
 
-      <h2>How it relates to Ryoka</h2>
+      <h2>How it relates to Point7</h2>
       <p>
         Stackdesk is a project by{' '}
-        <a href="https://ryoka.xyz" className="inline" target="_blank" rel="noopener noreferrer">Ryoka</a>.
-        Some of the tools featured here are Ryoka's own products, and we surface
-        them prominently — that's by design, and we think it's better to be
+        <Point7 />.
+        Some of the tools featured here are Point7&apos;s own products, and we surface
+        them prominently. That's by design, and we think it's better to be
         upfront about it than to pretend otherwise. Everything else is included
         because we think it's genuinely useful.
       </p>
@@ -34,7 +35,7 @@ export default function AboutPage() {
       <p>
         We don't do star ratings or paid placement. Entries are either tools we
         build, tools we recommend, or tools we've included for coverage. Where a
-        link is an affiliate link, we say so — see our{' '}
+        link is an affiliate link, we say so. See our{' '}
         <a href="/affiliate-disclosure" className="inline">affiliate disclosure</a>{' '}
         for details.
       </p>
