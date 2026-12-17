@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { isValidEmail } from '../../lib/email'
 
 export const dynamic = 'force-dynamic'
 
@@ -42,6 +43,7 @@ export async function POST(request: NextRequest) {
   const oneLiner = str(body.one_liner)
   const longDescription = str(body.long_description)
   const url = str(body.url)
+  const contactEmail = str(body.contact_email)
   const categories = Array.isArray(body.categories)
     ? body.categories.filter((c): c is string => typeof c === 'string' && c.trim() !== '')
     : []
@@ -57,6 +59,9 @@ export async function POST(request: NextRequest) {
   if (url.length > 2000 || !isHttpUrl(url)) {
     return fail('Website URL must be a valid http(s) URL.', 400)
   }
+  if (!isValidEmail(contactEmail)) {
+    return fail('Enter a valid email address.', 400)
+  }
   if (categories.length < 1 || categories.length > 3) {
     return fail('Pick between 1 and 3 categories.', 400)
   }
@@ -70,6 +75,7 @@ export async function POST(request: NextRequest) {
         one_liner: oneLiner,
         long_description: longDescription,
         url,
+        contact_email: contactEmail,
         categories,
       }),
       cache: 'no-store',

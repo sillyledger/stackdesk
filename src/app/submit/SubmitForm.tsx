@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { EMAIL_MAX_LENGTH, isValidEmail } from '../lib/email'
 
 const SHORT_DESCRIPTION_LIMIT = 100
 // Same-origin server route; it forwards to Ryoka OS (browser CORS is blocked).
@@ -15,6 +16,7 @@ export default function SubmitForm({
   const [shortDescription, setShortDescription] = useState('')
   const [longDescription, setLongDescription] = useState('')
   const [url, setUrl] = useState('')
+  const [email, setEmail] = useState('')
   const [honeypot, setHoneypot] = useState('')
   // Order matters: the first category selected is the primary one.
   const [categories, setCategories] = useState<string[]>([])
@@ -42,6 +44,10 @@ export default function SubmitForm({
       setError('Brand name, short description, and website URL are required.')
       return
     }
+    if (!isValidEmail(email.trim())) {
+      setError('Enter a valid email address.')
+      return
+    }
     if (categories.length === 0) {
       setError('Pick at least one category.')
       return
@@ -57,6 +63,7 @@ export default function SubmitForm({
           one_liner: shortDescription.trim(),
           long_description: longDescription.trim(),
           url: url.trim(),
+          contact_email: email.trim(),
           categories,
           company_website: honeypot,
         }),
@@ -172,6 +179,23 @@ export default function SubmitForm({
             placeholder="https://example.com"
             value={url}
             onChange={(e) => setUrl(e.target.value)}
+          />
+        </div>
+
+        <div className="form-group">
+          <label className="form-label" htmlFor="email">
+            Your email
+            <span className="form-hint">We use this to reply about your submission.</span>
+          </label>
+          <input
+            id="email"
+            className="form-input"
+            type="email"
+            required
+            autoComplete="email"
+            maxLength={EMAIL_MAX_LENGTH}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
           />
         </div>
 
