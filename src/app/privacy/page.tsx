@@ -12,12 +12,13 @@ export default function PrivacyPage() {
       <a href="/" className="back-link">← Back to directory</a>
 
       <h1>Privacy Policy</h1>
-      <p className="page-subtitle">Last updated: July 2026</p>
+      <p className="page-subtitle">Last updated: December 2026</p>
 
       <p>
         Stackdesk is a public software directory operated by <Point7 />. We've built it
         to collect as little about you as possible. This policy explains what
-        that means in practice.
+        that means in practice. Payments are handled by Paddle as our merchant
+        of record. We never see or store your card details.
       </p>
 
       <h2>What we don't collect</h2>

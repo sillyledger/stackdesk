@@ -20,6 +20,7 @@ export default function Footer() {
           <a href="/creator">Creator</a>
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>
+          <a href="/refund-policy">Refund policy</a>
           <a href="/affiliate-disclosure">Affiliate disclosure</a>
         </div>
         <div className="footer-col">

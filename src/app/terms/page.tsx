@@ -1,5 +1,6 @@
 import Point7 from '../components/Point7'
 import type { Metadata } from 'next'
+import { CONTACT_EMAIL } from '../lib/site'
 
 export const metadata: Metadata = {
   title: 'Terms of Use',
@@ -12,7 +13,7 @@ export default function TermsPage() {
       <a href="/" className="back-link">← Back to directory</a>
 
       <h1>Terms of Use</h1>
-      <p className="page-subtitle">Last updated: July 2026</p>
+      <p className="page-subtitle">Last updated: December 2026</p>
 
       <p>
         Stackdesk is a public software directory operated by <Point7 />. By accessing or
@@ -47,6 +48,35 @@ export default function TermsPage() {
         We don't control those sites and aren't responsible for their content,
         terms, pricing, or how they handle your data. Your use of any linked
         site is governed by that site's own terms.
+      </p>
+
+      <h2>Payments and paid services</h2>
+      <p>
+        Stackdesk has two paid services. The first is a one-time $5 fee to submit
+        a tool to the directory. The second is a one-time $49 payment for the
+        sponsor spot, which shows one sponsor card on the site for 30 days from
+        the day it goes live. Prices are in US dollars. Sponsor cards are
+        labelled &quot;Sponsored&quot;, and no payment changes how tools are
+        ordered or ranked.
+      </p>
+      <p>
+        Paying the listing fee does not guarantee that a tool is listed. We
+        review every submission by hand. If we decline a tool or a sponsor card,
+        we refund the payment in full.
+      </p>
+      <p>
+        Our orders are processed by our online reseller Paddle.com. Paddle.com is
+        the Merchant of Record for all orders. Paddle answers customer service
+        questions and handles returns. Paddle calculates and collects any
+        applicable taxes at checkout.
+      </p>
+      <p>
+        Refunds are covered in our{' '}
+        <a href="/refund-policy" className="inline">Refund policy</a>.
+      </p>
+      <p>
+        Questions about payments? Email{' '}
+        <a href={`mailto:${CONTACT_EMAIL}`} className="inline">{CONTACT_EMAIL}</a>.
       </p>
 
       <h2>Limitation of liability</h2>
