@@ -17,7 +17,7 @@ export default function PrivacyPage() {
       <p>
         Stackdesk is a public software directory operated by <Point7 />. We've built it
         to collect as little about you as possible. This policy explains what
-        that means in practice. Payments are handled by Paddle as our merchant
+        that means in practice. Payments are handled by Creem as our merchant
         of record. We never see or store your card details.
       </p>
 

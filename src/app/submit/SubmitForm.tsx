@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { EMAIL_MAX_LENGTH, isValidEmail } from '../lib/email'
+import { LISTING_CHECKOUT_URL } from '../lib/site'
 
 const SHORT_DESCRIPTION_LIMIT = 100
 // Same-origin server route; it forwards to Ryoka OS (browser CORS is blocked).
@@ -91,10 +92,18 @@ export default function SubmitForm({
         <h1>Thanks, got it</h1>
         <p className="page-subtitle">One more thing before it's live.</p>
         <p>
-          <strong>{name}</strong> is now in the review queue. We check every
-          submission by hand, so it won't appear in the directory until it's
-          been approved.
+          <strong>{name}</strong> is now in the review queue. If you have not
+          paid the $5 listing fee yet, do it now. Your tool goes live after I
+          review it.
         </p>
+        <a
+          className="btn-primary pay-button"
+          href={LISTING_CHECKOUT_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Pay $5 listing fee
+        </a>
       </div>
     )
   }
@@ -106,6 +115,24 @@ export default function SubmitForm({
       <h1>Submit a tool</h1>
       <p className="page-subtitle">
         Know a tool that belongs here? Tell us about it below.
+      </p>
+
+      <div className="price-box listing-box">
+        <div className="section-label">Listing fee</div>
+        <div className="price">$5, one-time</div>
+        <p>Reviewed by hand. If we decline your tool, you get a full refund.</p>
+        <a
+          className="btn-primary"
+          href={LISTING_CHECKOUT_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Pay $5 listing fee
+        </a>
+      </div>
+      <p className="listing-steps">
+        1. Pay the listing fee. 2. Send the form below. At checkout, enter your
+        tool&apos;s website so I can match them.
       </p>
 
       <form className="submit-form" onSubmit={handleSubmit}>

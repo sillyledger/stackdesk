@@ -29,8 +29,9 @@ export default function RefundPolicyPage() {
         To ask for a refund, email{' '}
         <a href={`mailto:${CONTACT_EMAIL}`} className="inline">{CONTACT_EMAIL}</a>{' '}
         and tell us the email address you paid with. You can also contact
-        Paddle.com, our reseller and Merchant of Record, who handle returns, at{' '}
-        <a href="https://paddle.net" className="inline" target="_blank" rel="noopener noreferrer">paddle.net</a>.
+        Creem (
+        <a href="https://creem.io" className="inline" target="_blank" rel="noopener noreferrer">creem.io</a>
+        ), our reseller and Merchant of Record, who handle returns.
       </p>
 
       <p>If your sponsor card is live when we process a refund, we take it down.</p>

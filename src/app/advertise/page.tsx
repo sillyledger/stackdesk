@@ -3,7 +3,7 @@ import Link from 'next/link'
 import RailLayout from '../components/RailLayout'
 import SponsorCard from '../components/SponsorCard'
 import AdvertiseForm from './AdvertiseForm'
-import { SITE_NAME, SITE_URL } from '../lib/site'
+import { SITE_NAME, SITE_URL, SPONSOR_CHECKOUT_URL } from '../lib/site'
 
 const title = `Advertise on ${SITE_NAME}`
 const description = 'Put your tool in the sponsor spot on every page of the directory.'
@@ -16,16 +16,20 @@ export const metadata: Metadata = {
 }
 
 const STEPS = [
-  { n: '01', title: 'Send the form', text: 'Tell us about your product and which month you want.' },
+  {
+    n: '01',
+    title: 'Pay',
+    text: "Pay $49 through the secure checkout. Enter your tool's website at checkout.",
+  },
   {
     n: '02',
-    title: 'We check the fit',
-    text: 'The product needs to belong in a software directory. We reply within a few days.',
+    title: 'Send the details',
+    text: 'Tell me about your product and which month you want your 30 days to start.',
   },
   {
     n: '03',
-    title: 'Pay and go live',
-    text: 'We send a payment link. Your card goes live once it is paid.',
+    title: 'Go live',
+    text: 'I check the fit and set your card up by hand. If I decline, you get a full refund.',
   },
 ]
 
@@ -44,9 +48,17 @@ export default function AdvertisePage() {
             }}
           />
           <div className="price-box">
-            <div className="price">$49 / month</div>
-            <p>Flat monthly price.</p>
-            <a className="btn-primary" href="#enquiry">Send enquiry</a>
+            <div className="price">$49 for 30 days</div>
+            <p>One-time payment, no renewal.</p>
+            <a
+              className="btn-primary"
+              href={SPONSOR_CHECKOUT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Pay $49 sponsor spot
+            </a>
+            <a className="btn-secondary stacked-button" href="#enquiry">Send enquiry</a>
           </div>
         </>
       }
@@ -89,10 +101,10 @@ export default function AdvertisePage() {
       <h2>Details</h2>
       <table className="details">
         <tbody>
-          <tr><th scope="row">Price</th><td>$49 / month</td></tr>
-          <tr><th scope="row">Length</th><td>1 month, renews only if you ask</td></tr>
+          <tr><th scope="row">Price</th><td>$49, one-time</td></tr>
+          <tr><th scope="row">Length</th><td>30 days, no automatic renewal</td></tr>
           <tr><th scope="row">Placement</th><td>Right column, all pages</td></tr>
-          <tr><th scope="row">Refunds</th><td>If we decline, you pay nothing</td></tr>
+          <tr><th scope="row">Refunds</th><td>Full refund if we decline</td></tr>
         </tbody>
       </table>
 

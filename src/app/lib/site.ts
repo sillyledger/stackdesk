@@ -10,3 +10,8 @@ export const SITE_DESCRIPTION =
   'A curated directory of software, services, and platforms, reviewed and organized.'
 
 export const CONTACT_EMAIL = 'p@point7.be'
+
+export const LISTING_CHECKOUT_URL =
+  'https://www.creem.io/product/prod_7YoZRTRTDPJnrXpZAX23gN'
+export const SPONSOR_CHECKOUT_URL =
+  'https://www.creem.io/payment/prod_1L88oRg8kDhNALNYTRVrHL'

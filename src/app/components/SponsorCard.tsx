@@ -23,7 +23,7 @@ export default function SponsorCard({
             <span className="tool-icon sponsor-icon" aria-hidden="true">+</span>
             <span className="sponsor-name">Sponsor this spot</span>
           </div>
-          <p>Your tool, in front of people choosing software for their stack. $49 a month.</p>
+          <p>Your tool, in front of people choosing software for their stack. $49 for 30 days.</p>
           <span className="btn-primary">See how it works →</span>
         </Link>
       </div>
