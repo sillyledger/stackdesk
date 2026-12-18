@@ -4,12 +4,15 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import ToolCard from './ToolCard'
 import type { DirectoryEntry } from '../lib/directory'
 
+const PAGE_SIZE = 24
+
 export default function DirectoryBrowser({
   entries,
 }: {
   entries: DirectoryEntry[]
 }) {
   const [query, setQuery] = useState('')
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
   const inputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -35,6 +38,8 @@ export default function DirectoryBrowser({
     })
   }, [entries, query])
 
+  const shown = Math.min(visibleCount, filtered.length)
+
   return (
     <>
       <div className="search-box">
@@ -45,19 +50,39 @@ export default function DirectoryBrowser({
           placeholder="Search tools, platforms, services"
           aria-label="Search tools"
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={(e) => {
+            setQuery(e.target.value)
+            setVisibleCount(PAGE_SIZE)
+          }}
         />
         <kbd className="search-key">/</kbd>
       </div>
 
-      <p className="count">Showing {filtered.length} {filtered.length === 1 ? 'tool' : 'tools'}</p>
+      <p className="count">
+        {shown < filtered.length
+          ? `Showing ${shown} of ${filtered.length} tools`
+          : `Showing ${filtered.length} ${filtered.length === 1 ? 'tool' : 'tools'}`}
+      </p>
 
       {filtered.length > 0 ? (
-        <div className="grid">
-          {filtered.map((e) => (
-            <ToolCard key={e.id} entry={e} />
-          ))}
-        </div>
+        <>
+          <div className="grid">
+            {filtered.slice(0, visibleCount).map((e) => (
+              <ToolCard key={e.id} entry={e} />
+            ))}
+          </div>
+          {shown < filtered.length && (
+            <div className="load-more-wrap">
+              <button
+                type="button"
+                className="load-more"
+                onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}
+              >
+                Load more
+              </button>
+            </div>
+          )}
+        </>
       ) : (
         <p className="empty">No tools match that search.</p>
       )}

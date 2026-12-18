@@ -225,6 +225,13 @@ a.category-tag:hover { color: var(--text); border-color: var(--text); }
 .btn-primary:hover { background: var(--blue-hover); border-color: var(--blue-hover); }
 .btn-secondary { background: transparent; color: var(--text); border-color: var(--line-strong); }
 .btn-secondary:hover { border-color: var(--text); }
+.load-more-wrap { display: flex; justify-content: center; margin-top: 32px; }
+.load-more {
+  font-family: var(--font-mono); font-size: var(--size-label); color: var(--text);
+  background: transparent; border: 1px solid var(--line-strong); border-radius: var(--r-sm);
+  padding: 8px 24px;
+}
+.load-more:hover { border-color: var(--blue); color: var(--blue); }
 .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
 
 /* ── Sponsor card ── */
