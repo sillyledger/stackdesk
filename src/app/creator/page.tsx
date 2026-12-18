@@ -19,7 +19,7 @@ const personSchema = {
   url: `${SITE_URL}/creator`,
   image: 'https://www.indiehacker.blog/Pieter-Borremans-founder.jpeg',
   description:
-    'Software founder and writer based in Taichung, Taiwan and London, UK. Builds TWO Docs, Study Brew, Sorano and SourToast under Point7, and writes on Indiehacker.blog, pieter.tw and pieterborremans.com.',
+    'Software founder and writer based in Taichung, Taiwan and London, UK. Builds TWO Docs, Study Brew and Sorano under Point7, keeps a graveyard of dead projects at SourToast, and writes on Indiehacker.blog, pieter.tw and pieterborremans.com.',
   '@id': 'https://ryokagroup.com/founder#pieter',
   givenName: 'Pieter',
   familyName: 'Borremans',
@@ -85,7 +85,7 @@ const BUILDING = [
   { name: 'TWO Docs', host: 'two.so', url: 'https://two.so', text: 'Docs for bloggers and small teams, with a built-in split-view screen.' },
   { name: 'Study Brew', host: 'studybrew.co', url: 'https://studybrew.co', text: 'An English-learning app and audio stories. Tap a word while reading, save it, review it later. I record every story myself.' },
   { name: 'Sorano', host: 'sorano.space', url: 'https://sorano.space', text: 'A public roadmap tool for indie founders.' },
-  { name: 'SourToast', host: 'sourtoast.xyz', url: 'https://sourtoast.xyz', text: 'Build-in-public notes and experiments.' },
+  { name: 'SourToast', host: 'sourtoast.xyz', url: 'https://sourtoast.xyz', text: 'A graveyard for my dead projects.' },
 ]
 
 const WRITING = [
