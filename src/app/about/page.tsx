@@ -1,52 +1,108 @@
 import type { Metadata } from 'next'
 import Point7 from '../components/Point7'
+import { CONTACT_EMAIL } from '../lib/site'
 
 export const metadata: Metadata = {
   title: 'About',
-  description: 'What Stackdesk is, and how it relates to Point7.',
+  description: 'What Stackdesk is, how it relates to Point7, and how entries work.',
 }
+
+const FACTS = [
+  { label: 'Ratings', value: 'None' },
+  { label: 'Sponsors', value: 'One labelled card' },
+  { label: 'Affiliate links', value: 'Always labelled' },
+  { label: 'Made by', value: 'Point7' },
+]
 
 export default function AboutPage() {
   return (
-    <div className="page">
-      <a href="/" className="back-link">← Back to directory</a>
+    <div className="with-rail">
+      <div className="creator">
+        <a href="/" className="back-link">← Back to directory</a>
 
-      <h1>About Stackdesk</h1>
-      <p className="page-subtitle">A curated directory of software, services, and platforms.</p>
+        <div className="section-label creator-accent">About</div>
+        <h1>About Stackdesk</h1>
 
-      <p>
-        Stackdesk is a public directory of tools worth knowing about, including editors,
-        note apps, hosting, productivity software, and more, organized by
-        category with quick, no-nonsense descriptions. The goal is simple: help
-        you find the right tool for your stack without wading through noise.
-      </p>
+        <p className="creator-lede">
+          A curated directory of software tools worth knowing about.
+        </p>
+        <p className="creator-text">
+          It covers editors, note apps, hosting, productivity software and more, sorted
+          by category with short, plain descriptions. I made it to help you find the
+          right tool for your stack without digging through noise.
+        </p>
 
-      <h2>How it relates to Point7</h2>
-      <p>
-        Stackdesk is a project by{' '}
-        <Point7 />.
-        Some of the tools featured here are Point7&apos;s own products, and we surface
-        them prominently. That's by design, and we think it's better to be
-        upfront about it than to pretend otherwise. Everything else is included
-        because we think it's genuinely useful.
-      </p>
+        <dl className="facts">
+          {FACTS.map((f) => (
+            <div className="fact" key={f.label}>
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))}
+        </dl>
 
-      <h2>How entries work</h2>
-      <p>
-        We don&apos;t do star ratings. Paid placement is limited to one clearly
-        labelled sponsor card, and no payment changes how tools are ordered or
-        ranked. We plan to charge a one-time fee to list a tool. Entries are
-        either tools we build, tools we recommend, or tools we&apos;ve included
-        for coverage. Where a link is an affiliate link, we say so. See our{' '}
-        <a href="/affiliate-disclosure" className="inline">affiliate disclosure</a>{' '}
-        for details.
-      </p>
+        <h2 className="creator-h2">How it relates to Point7</h2>
+        <p className="creator-text">
+          Stackdesk is a <Point7 /> project. Some of the tools listed are my own
+          products and they are marked &quot;Made by us&quot;. I would rather say that
+          openly than pretend otherwise. Everything else is listed because I think it
+          is useful.
+        </p>
 
-      <h2>Contact</h2>
-      <p>
-        Questions, corrections, or want your tool listed? Email us at{' '}
-        <a href="mailto:p@point7.be" className="inline">p@point7.be</a>.
-      </p>
+        <h2 className="creator-h2">How entries work</h2>
+        <p className="creator-sub">Three kinds of tools, and clear rules for money.</p>
+        <div className="write-list">
+          <div className="write-row">
+            <div>
+              <div className="card-name">No star ratings</div>
+              <p>Tools are not scored, and nothing is ranked by popularity.</p>
+            </div>
+          </div>
+          <div className="write-row">
+            <div>
+              <div className="card-name">One sponsor card</div>
+              <p>Paid placement is limited to a single labelled card. Payment never changes how tools are ordered.</p>
+            </div>
+          </div>
+          <div className="write-row">
+            <div>
+              <div className="card-name">Three kinds of entries</div>
+              <p>Tools I build, tools I recommend, and tools included for coverage.</p>
+            </div>
+          </div>
+          <div className="write-row">
+            <div>
+              <div className="card-name">Affiliate links</div>
+              <p>
+                Where a link is an affiliate link, it says so. Details are in the{' '}
+                <a href="/affiliate-disclosure" className="inline">affiliate disclosure</a>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <h2 className="creator-h2">Contact</h2>
+        <p className="creator-text">
+          Questions, corrections, or want your tool listed? Email{' '}
+          <a href={`mailto:${CONTACT_EMAIL}`} className="inline">{CONTACT_EMAIL}</a>.
+        </p>
+      </div>
+
+      <aside className="rail creator-rail">
+        <div className="rail-box">
+          <div className="section-label">Get in touch</div>
+          <p>Questions, listings or ideas for Stackdesk.</p>
+          <a href={`mailto:${CONTACT_EMAIL}`} className="inline mono-url-link">{CONTACT_EMAIL}</a>
+        </div>
+        <div className="rail-box">
+          <div className="section-label">Also on Stackdesk</div>
+          <ul className="rail-links">
+            <li><a href="/creator">About the creator</a></li>
+            <li><a href="/submit">Submit a tool</a></li>
+            <li><a href="/affiliate-disclosure">Affiliate disclosure</a></li>
+          </ul>
+        </div>
+      </aside>
     </div>
   )
 }
