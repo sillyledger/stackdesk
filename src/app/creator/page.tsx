@@ -1,11 +1,12 @@
 import Point7 from '../components/Point7'
-import { PARENT_NAME, PARENT_URL, SITE_URL } from '../lib/site'
+import ToolIcon from '../components/ToolIcon'
+import { CONTACT_EMAIL, PARENT_NAME, PARENT_URL, SITE_URL } from '../lib/site'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'About the Creator: Pieter Borremans',
   description:
-    'Stackdesk was created by Pieter Borremans, founder of Point7, maker of Sorano, Aegos Intel, TWO Docs, Kira, Kiroka, and other micro-SaaS software. He is also a blogger and writer on Indiehacker.blog.',
+    'Stackdesk was created by Pieter Borremans, a software founder and writer in Taichung, Taiwan. He builds small products on his own under Point7 and writes about it on three blogs.',
 }
 
 // ─── Person schema (JSON-LD) ───
@@ -19,7 +20,7 @@ const personSchema = {
   image: 'https://www.indiehacker.blog/Pieter-Borremans-founder.jpeg',
   jobTitle: 'Founder',
   description:
-    'Founder of Point7 and maker of Sorano, Aegos Intel, TWO Docs, Kira, Kiroka, and other micro-SaaS software. Writer and blogger on Indiehacker.blog, based between Taiwan and London.',
+    'Software founder and writer in Taichung, Taiwan. Builds TWO Docs, Study Brew, Sorano and SourToast under Point7, and writes on Indiehacker.blog, pieter.tw and pieterborremans.com.',
   worksFor: {
     '@type': 'Organization',
     name: PARENT_NAME,
@@ -28,91 +29,152 @@ const personSchema = {
   sameAs: [
     'https://pieter.tw',
     'https://www.indiehacker.blog',
-    'https://pieterborremans.com',
+    'https://www.pieterborremans.com',
     PARENT_URL,
     'https://github.com/sillyledger',
-    'https://www.linkedin.com/in/pieter-borremans/',
-    'https://www.youtube.com/@pieterborremans',
-    'https://www.tiktok.com/@borremanspieter',
+    'https://www.linkedin.com/in/pieterborremans/',
     'https://www.pinterest.com/borremanspieter/',
-    'https://open.spotify.com/show/765k4LuyZrS2sYEkXHOZ47',
+    'https://www.f6s.com/member/pieterborremans',
   ],
 }
 
+const FACTS = [
+  { label: 'Born', value: 'Jakarta' },
+  { label: 'Raised', value: 'Brussels' },
+  { label: 'Lived', value: 'SF, Shenzhen, London' },
+  { label: 'Now', value: 'Taichung' },
+]
+
+const BUILDING = [
+  { name: 'TWO Docs', host: 'two.so', url: 'https://two.so', text: 'Docs for bloggers and small teams, with a built-in split-view screen.' },
+  { name: 'Study Brew', host: 'studybrew.co', url: 'https://studybrew.co', text: 'An English-learning app and audio stories. Tap a word while reading, save it, review it later. I record every story myself.' },
+  { name: 'Sorano', host: 'sorano.space', url: 'https://sorano.space', text: 'A public roadmap tool for indie founders.' },
+  { name: 'SourToast', host: 'sourtoast.xyz', url: 'https://sourtoast.xyz', text: 'Build-in-public notes and experiments.' },
+]
+
+const WRITING = [
+  { title: 'Indiehacker.blog', host: 'indiehacker.blog', url: 'https://www.indiehacker.blog', text: 'Building software alone, and how it feels.' },
+  { title: 'pieter.tw', host: 'pieter.tw', url: 'https://pieter.tw', text: 'Life in Taiwan as an expat.' },
+  { title: 'pieterborremans.com', host: 'pieterborremans.com', url: 'https://www.pieterborremans.com', text: 'Content, creativity and starting over.' },
+]
+
+const ELSEWHERE = [
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/pieterborremans/' },
+  { label: 'Pinterest', url: 'https://www.pinterest.com/borremanspieter/' },
+  { label: 'F6S', url: 'https://www.f6s.com/member/pieterborremans' },
+  { label: 'GitHub', url: 'https://github.com/sillyledger' },
+]
+
 export default function CreatorPage() {
   return (
-    <div className="page">
+    <div className="with-rail">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
       />
 
-      <a href="/" className="back-link">← Back to directory</a>
+      <div className="creator">
+        <a href="/" className="back-link">← Back to directory</a>
 
-      <img
-        src="https://www.indiehacker.blog/Pieter-Borremans-founder.jpeg"
-        alt="Pieter Borremans, founder of Point7 and creator of Stackdesk"
-        className="creator-photo"
-        decoding="async"
-        width={96}
-        height={96}
-      />
+        <div className="creator-hero">
+          <img
+            src="https://www.indiehacker.blog/Pieter-Borremans-founder.jpeg"
+            alt="Pieter Borremans, founder of Point7 and creator of Stackdesk"
+            className="creator-photo"
+            decoding="async"
+            width={112}
+            height={112}
+          />
+          <div>
+            <div className="section-label creator-accent">About the creator</div>
+            <h1>Hi, I&apos;m Pieter.</h1>
+          </div>
+        </div>
 
-      <h1>About the Creator</h1>
-      <p className="page-subtitle">Stackdesk is built and maintained by Pieter Borremans.</p>
+        <p className="creator-lede">
+          I&apos;m a software founder and writer in Taichung, Taiwan. I build small
+          products on my own, and Stackdesk is one of them.
+        </p>
+        <p className="creator-text">
+          I was born in Jakarta and grew up in Brussels. I&apos;ve since lived in San
+          Francisco, Shenzhen and London, and I&apos;m now learning Traditional Chinese
+          in Taichung.
+        </p>
+        <p className="creator-text">
+          I started my first business at 22 and sold it years later. After that I
+          worked on business and digital strategy and coached other founders. Now I
+          build my own software and write about what it&apos;s like to do that alone.
+        </p>
+        <p className="creator-text">
+          Everything I make sits under <Point7 />, my home for independent software,
+          educational media and a few internet experiments.
+        </p>
 
-      <p>
-        Stackdesk was created by <strong>Pieter Borremans</strong>, founder of{' '}
-        <Point7 />, an umbrella and permanent-capital company that builds, acquires, and
-        invests in software and other assets for the long term.
-      </p>
+        <dl className="facts">
+          {FACTS.map((f) => (
+            <div className="fact" key={f.label}>
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))}
+        </dl>
 
-      <p>
-        Born in Asia and raised in Belgium, Pieter has spent 25 years living and
-        working across countries, now based between Taiwan and London. He builds
-        micro-SaaS software from first principles and documents the process in
-        public.
-      </p>
+        <h2 className="creator-h2">What I&apos;m building</h2>
+        <p className="creator-sub">The products I work on most.</p>
+        <div className="build-grid">
+          {BUILDING.map((b) => (
+            <a key={b.name} href={b.url} className="build-card" target="_blank" rel="noopener noreferrer">
+              <div className="build-head">
+                <ToolIcon name={b.name} />
+                <div>
+                  <div className="card-name">{b.name}</div>
+                  <div className="mono-url">{b.host}</div>
+                </div>
+              </div>
+              <p>{b.text}</p>
+            </a>
+          ))}
+        </div>
 
-      <h2>Things Pieter has built</h2>
-      <p>
-        Alongside Stackdesk, Pieter is the maker of a range of micro-SaaS products
-        under and around Point7, including:
-      </p>
-      <ul>
-        <li><strong>Point7</strong>: the parent company and operating system tying it all together.</li>
-        <li><strong>Sorano</strong></li>
-        <li><strong>Aegos Intel</strong></li>
-        <li><strong>TWO Docs</strong></li>
-        <li><strong>Kira</strong></li>
-        <li><strong>Kiroka</strong></li>
-        <li>and other apps and experiments, with more in progress.</li>
-      </ul>
+        <h2 className="creator-h2">Writing</h2>
+        <p className="creator-sub">Three blogs, each with its own subject.</p>
+        <div className="write-list">
+          {WRITING.map((w) => (
+            <a key={w.title} href={w.url} className="write-row" target="_blank" rel="noopener noreferrer">
+              <div>
+                <div className="card-name">{w.title}</div>
+                <p>{w.text}</p>
+              </div>
+              <span className="mono-url">{w.host}</span>
+            </a>
+          ))}
+        </div>
 
-      <h2>Writing &amp; elsewhere</h2>
-      <p>
-        Pieter is also a blogger and writer, publishing on{' '}
-        <a href="https://www.indiehacker.blog" className="inline" target="_blank" rel="noopener noreferrer">Indiehacker.blog</a>{' '}
-        about the psychological and emotional side of building software alone, not
-        just tactics and revenue. You can find more of his work at{' '}
-        <a href="https://pieter.tw" className="inline" target="_blank" rel="noopener noreferrer">pieter.tw</a> and{' '}
-        <a href="https://pieterborremans.com" className="inline" target="_blank" rel="noopener noreferrer">pieterborremans.com</a>.
-      </p>
+        <h2 className="creator-h2">Find me elsewhere</h2>
+        <div className="chips">
+          {ELSEWHERE.map((e) => (
+            <a key={e.label} href={e.url} className="chip" target="_blank" rel="noopener">
+              {e.label}
+            </a>
+          ))}
+        </div>
+      </div>
 
-      <h2>Find Pieter online</h2>
-      <ul>
-        <li><a href="https://www.linkedin.com/in/pieter-borremans/" className="inline" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-        <li><a href="https://www.youtube.com/@pieterborremans" className="inline" target="_blank" rel="noopener noreferrer">YouTube</a></li>
-        <li><a href="https://www.tiktok.com/@borremanspieter" className="inline" target="_blank" rel="noopener noreferrer">TikTok</a></li>
-        <li><a href="https://www.pinterest.com/borremanspieter/" className="inline" target="_blank" rel="noopener noreferrer">Pinterest</a></li>
-        <li><a href="https://open.spotify.com/show/765k4LuyZrS2sYEkXHOZ47" className="inline" target="_blank" rel="noopener noreferrer">Spotify (podcast)</a></li>
-      </ul>
-
-      <h2>Get in touch</h2>
-      <p>
-        Reach Pieter and the Stackdesk team at{' '}
-        <a href="mailto:p@point7.be" className="inline">p@point7.be</a>.
-      </p>
+      <aside className="rail creator-rail">
+        <div className="rail-box">
+          <div className="section-label">Get in touch</div>
+          <p>Questions, listings or ideas for Stackdesk.</p>
+          <a href={`mailto:${CONTACT_EMAIL}`} className="inline mono-url-link">{CONTACT_EMAIL}</a>
+        </div>
+        <div className="rail-box">
+          <div className="section-label">Also on Stackdesk</div>
+          <ul className="rail-links">
+            <li><a href="/submit">Submit a tool</a></li>
+            <li><a href="/advertise">Advertise</a></li>
+            <li><a href="/about">About Stackdesk</a></li>
+          </ul>
+        </div>
+      </aside>
     </div>
   )
 }
