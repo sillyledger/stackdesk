@@ -3,7 +3,7 @@ import { CONTACT_EMAIL } from '../lib/site'
 
 export const metadata: Metadata = {
   title: 'Refund policy',
-  description: 'How refunds work for Stackdesk listing fees and sponsor spots.',
+  description: 'How refunds work for the Stackdesk sponsor spot.',
 }
 
 export default function RefundPolicyPage() {
@@ -16,22 +16,15 @@ export default function RefundPolicyPage() {
 
       <p>
         You can ask for a refund within 14 days of any payment to Stackdesk. We
-        refund in full, with no conditions. This covers the $5 listing fee and
-        the $49 sponsor spot.
+        refund in full, with no conditions. This covers the $49 sponsor spot.
       </p>
 
-      <p>
-        If we decline your tool or your sponsor card, we refund you in full,
-        whenever that happens.
-      </p>
+      <p>If we decline your sponsor card, you pay nothing.</p>
 
       <p>
         To ask for a refund, email{' '}
         <a href={`mailto:${CONTACT_EMAIL}`} className="inline">{CONTACT_EMAIL}</a>{' '}
-        and tell us the email address you paid with. You can also contact
-        Creem (
-        <a href="https://creem.io" className="inline" target="_blank" rel="noopener noreferrer">creem.io</a>
-        ), our reseller and Merchant of Record, who handle returns.
+        and tell us the email address you paid from.
       </p>
 
       <p>If your sponsor card is live when we process a refund, we take it down.</p>

@@ -52,23 +52,15 @@ export default function TermsPage() {
 
       <h2>Payments and paid services</h2>
       <p>
-        Stackdesk has two paid services. The first is a one-time $5 fee to submit
-        a tool to the directory. The second is a one-time $49 payment for the
-        sponsor spot, which shows one sponsor card on the site for 30 days from
-        the day it goes live. Prices are in US dollars and include any applicable taxes. Sponsor cards are
-        labelled &quot;Sponsored&quot;, and no payment changes how tools are
-        ordered or ranked.
+        Listing a tool is free. Stackdesk has one paid service, a one-time $49
+        payment for the sponsor spot, which shows one sponsor card on the site
+        for 30 days from the day it goes live. Prices are in US dollars.
+        Sponsor cards are labelled &quot;Sponsored&quot;, and no payment changes
+        how tools are ordered or ranked.
       </p>
       <p>
-        Paying the listing fee does not guarantee that a tool is listed. We
-        review every submission by hand. If we decline a tool or a sponsor card,
-        we refund the payment in full.
-      </p>
-      <p>
-        Our orders are processed by our online reseller Creem (creem.io). Creem is
-        the Merchant of Record for all orders. Creem answers customer service
-        questions, handles returns, and calculates and collects any applicable
-        taxes at checkout.
+        We approve the sponsor card before any invoice is sent. Payment is by
+        invoice sent by email. If we decline the card, there is nothing to pay.
       </p>
       <p>
         Refunds are covered in our{' '}

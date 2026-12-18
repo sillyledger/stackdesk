@@ -5,7 +5,7 @@ import { buildCategoryList } from '../lib/categoryList'
 
 export const metadata: Metadata = {
   title: 'Submit a tool',
-  description: 'Submit a tool to the directory. One-time $5 listing fee, reviewed by hand. Full refund if we decline.',
+  description: 'Submit a tool to the directory. Free, reviewed by hand.',
 }
 
 export default async function SubmitPage() {
