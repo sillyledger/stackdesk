@@ -6,7 +6,7 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'About the Creator: Pieter Borremans',
   description:
-    'Stackdesk was created by Pieter Borremans, a software founder and writer in Taichung, Taiwan. He builds small products on his own under Point7 and writes about it on three blogs.',
+    'Stackdesk was created by Pieter Borremans, a software founder and writer based in Taichung, Taiwan and London, UK. He builds small products on his own under Point7 and writes about it on three blogs.',
 }
 
 // ─── Person schema (JSON-LD) ───
@@ -19,7 +19,7 @@ const personSchema = {
   url: `${SITE_URL}/creator`,
   image: 'https://www.indiehacker.blog/Pieter-Borremans-founder.jpeg',
   description:
-    'Software founder and writer in Taichung, Taiwan. Builds TWO Docs, Study Brew, Sorano and SourToast under Point7, and writes on Indiehacker.blog, pieter.tw and pieterborremans.com.',
+    'Software founder and writer based in Taichung, Taiwan and London, UK. Builds TWO Docs, Study Brew, Sorano and SourToast under Point7, and writes on Indiehacker.blog, pieter.tw and pieterborremans.com.',
   '@id': 'https://ryokagroup.com/founder#pieter',
   givenName: 'Pieter',
   familyName: 'Borremans',
@@ -35,7 +35,10 @@ const personSchema = {
       addressCountry: 'BE',
     },
   },
-  homeLocation: [{ '@type': 'Place', name: 'Taichung, Taiwan' }],
+  homeLocation: [
+    { '@type': 'Place', name: 'Taichung, Taiwan' },
+    { '@type': 'Place', name: 'London, United Kingdom' },
+  ],
   worksFor: [
     {
       '@type': 'Organization',
@@ -75,7 +78,7 @@ const FACTS = [
   { label: 'Born', value: 'Jakarta' },
   { label: 'Raised', value: 'Brussels' },
   { label: 'Lived', value: 'SF, Shenzhen, London' },
-  { label: 'Now', value: 'Taichung' },
+  { label: 'Now', value: 'Taichung · London' },
 ]
 
 const BUILDING = [
@@ -125,7 +128,7 @@ export default function CreatorPage() {
         </div>
 
         <p className="creator-lede">
-          I&apos;m a software founder and writer in Taichung, Taiwan. I build small
+          I&apos;m a software founder and writer based in Taichung, Taiwan and London, UK. I build small
           products on my own, and Stackdesk is one of them.
         </p>
         <p className="creator-text">
