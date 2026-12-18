@@ -40,6 +40,11 @@ export const metadata: Metadata = {
     url: SITE_URL,
     type: 'website',
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: defaultTitle,
+    description: SITE_DESCRIPTION,
+  },
 }
 
 export default async function RootLayout({

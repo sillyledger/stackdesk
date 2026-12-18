@@ -100,7 +100,7 @@ export default function SubmitForm({
 
       <h1>Submit a tool</h1>
       <p className="page-subtitle">
-        Know a tool that belongs here? Tell us about it below.
+        Free to list. Know a tool that belongs here? Tell us about it below.
       </p>
 
       <form className="submit-form" onSubmit={handleSubmit}>

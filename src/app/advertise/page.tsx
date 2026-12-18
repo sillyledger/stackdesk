@@ -3,7 +3,7 @@ import Link from 'next/link'
 import RailLayout from '../components/RailLayout'
 import SponsorCard from '../components/SponsorCard'
 import AdvertiseForm from './AdvertiseForm'
-import { SITE_NAME, SITE_URL } from '../lib/site'
+import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from '../lib/site'
 
 const title = `Advertise on ${SITE_NAME}`
 const description = 'Put your tool in the sponsor spot on every page of the directory.'
@@ -51,6 +51,9 @@ export default function AdvertisePage() {
             <div className="price">$49 for 30 days</div>
             <p>One-time payment, no renewal.</p>
             <a className="btn-primary" href="#enquiry">Send enquiry</a>
+            <p style={{ marginTop: 12, marginBottom: 0 }}>
+              No mail app? Email <a href={`mailto:${CONTACT_EMAIL}`} className="inline">{CONTACT_EMAIL}</a>
+            </p>
           </div>
         </>
       }

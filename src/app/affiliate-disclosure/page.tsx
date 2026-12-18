@@ -1,7 +1,9 @@
 import Point7 from '../components/Point7'
 import type { Metadata } from 'next'
+import { CONTACT_EMAIL } from '../lib/site'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/affiliate-disclosure' },
   title: 'Affiliate Disclosure',
   description: 'How Stackdesk uses affiliate links and how that affects what you see.',
 }
@@ -58,7 +60,7 @@ export default function AffiliateDisclosurePage() {
       <p>
         If anything here is unclear, or you'd like to know whether a specific
         link is an affiliate link, email us at{' '}
-        <a href="mailto:p@point7.be" className="inline">p@point7.be</a>.
+        <a href={`mailto:${CONTACT_EMAIL}`} className="inline">{CONTACT_EMAIL}</a>.
       </p>
     </div>
   )

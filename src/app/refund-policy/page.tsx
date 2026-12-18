@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { CONTACT_EMAIL } from '../lib/site'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/refund-policy' },
   title: 'Refund policy',
   description: 'How refunds work for the Stackdesk sponsor spot.',
 }
@@ -15,26 +16,13 @@ export default function RefundPolicyPage() {
       <p className="page-subtitle">Last updated: December 2026</p>
 
       <p>
-        You can ask for a refund within 14 days of any payment to Stackdesk. We
-        refund in full, with no conditions. This covers the $49 sponsor spot.
+        Listing on Stackdesk is free, so there is nothing to refund. The sponsor
+        spot is $49 for 30 days, arranged by email and paid by invoice after I
+        approve your product. If I decline your product, you pay nothing. You can
+        ask for a refund within 14 days of paying an invoice, and I refund it in
+        full to the account you paid from. Email{' '}
+        <a href={`mailto:${CONTACT_EMAIL}`} className="inline">{CONTACT_EMAIL}</a>.
       </p>
-
-      <p>If we decline your sponsor card, you pay nothing.</p>
-
-      <p>
-        To ask for a refund, email{' '}
-        <a href={`mailto:${CONTACT_EMAIL}`} className="inline">{CONTACT_EMAIL}</a>{' '}
-        and tell us the email address you paid from.
-      </p>
-
-      <p>If your sponsor card is live when we process a refund, we take it down.</p>
-
-      <p>
-        Refunds go back to the original payment method. How long they take to
-        arrive depends on your bank or card provider.
-      </p>
-
-      <p>Requests made after 14 days are looked at case by case.</p>
     </div>
   )
 }

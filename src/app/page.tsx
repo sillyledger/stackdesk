@@ -1,7 +1,12 @@
+import type { Metadata } from 'next'
 import DirectoryBrowser from './components/DirectoryBrowser'
 import RailLayout from './components/RailLayout'
 import { getEntries } from './lib/directory'
 import { SITE_TAGLINE } from './lib/site'
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+}
 
 export default async function Home() {
   const entries = await getEntries()

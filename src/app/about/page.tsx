@@ -3,6 +3,7 @@ import Point7 from '../components/Point7'
 import { CONTACT_EMAIL } from '../lib/site'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/about' },
   title: 'About',
   description: 'What Stackdesk is, how it relates to Point7, and how entries work.',
 }

@@ -4,6 +4,7 @@ import { getEntries } from '../lib/directory'
 import { buildCategoryList } from '../lib/categoryList'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/submit' },
   title: 'Submit a tool',
   description: 'Submit a tool to the directory. Free, reviewed by hand.',
 }

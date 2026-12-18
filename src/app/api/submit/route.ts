@@ -6,6 +6,43 @@ export const dynamic = 'force-dynamic'
 const UPSTREAM_URL = 'https://client.ryoka.xyz/api/public/submit'
 const SHORT_DESCRIPTION_LIMIT = 100
 const MAX_BODY_BYTES = 20_000
+const ALLOWED_ORIGINS = ['https://stackdesk.work']
+const RATE_LIMIT = 5
+const RATE_WINDOW_MS = 60 * 60 * 1000
+
+// In-memory per-IP limiter. Per server instance, resets on cold start.
+const hits = new Map<string, number[]>()
+
+function rateLimited(ip: string): boolean {
+  const now = Date.now()
+  const recent = (hits.get(ip) || []).filter((t) => now - t < RATE_WINDOW_MS)
+  if (recent.length >= RATE_LIMIT) {
+    hits.set(ip, recent)
+    return true
+  }
+  recent.push(now)
+  hits.set(ip, recent)
+  if (hits.size > 5000) {
+    for (const [k, v] of Array.from(hits)) {
+      if (v.every((t) => now - t >= RATE_WINDOW_MS)) hits.delete(k)
+    }
+  }
+  return false
+}
+
+function originAllowed(origin: string | null): boolean {
+  if (!origin) return false
+  if (ALLOWED_ORIGINS.includes(origin)) return true
+  if (process.env.NODE_ENV === 'development') {
+    try {
+      const h = new URL(origin).hostname
+      return h === 'localhost' || h === '127.0.0.1'
+    } catch {
+      return false
+    }
+  }
+  return false
+}
 
 const fail = (error: string, status: number) =>
   NextResponse.json({ error }, { status })
@@ -24,6 +61,11 @@ function isHttpUrl(value: string): boolean {
 }
 
 export async function POST(request: NextRequest) {
+  if (!originAllowed(request.headers.get('origin'))) return fail('Forbidden.', 403)
+
+  const ip = (request.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'unknown'
+  if (rateLimited(ip)) return fail('Too many submissions. Please try again later.', 429)
+
   const raw = await request.text().catch(() => '')
   if (raw.length > MAX_BODY_BYTES) return fail('Request too large.', 413)
 

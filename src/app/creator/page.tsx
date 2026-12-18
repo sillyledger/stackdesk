@@ -4,6 +4,7 @@ import { CONTACT_EMAIL, PARENT_NAME, PARENT_URL, SITE_URL } from '../lib/site'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/creator' },
   title: 'About the Creator: Pieter Borremans',
   description:
     'Stackdesk was created by Pieter Borremans, a software founder and writer based in Taichung, Taiwan and London, UK. He builds small products on his own under Point7 and writes about it on three blogs.',

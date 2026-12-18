@@ -1,6 +1,8 @@
 import Point7 from '../components/Point7'
 import type { Metadata } from 'next'
+import { CONTACT_EMAIL } from '../lib/site'
 export const metadata: Metadata = {
+  alternates: { canonical: '/contact' },
   title: 'Contact',
   description: 'Get in touch with the Stackdesk team.',
 }
@@ -16,7 +18,7 @@ export default function ContactPage() {
         about how the site works, the fastest way to reach us is email.
       </p>
       <p>
-        <a href="mailto:p@point7.be" className="inline">p@point7.be</a>
+        <a href={`mailto:${CONTACT_EMAIL}`} className="inline">{CONTACT_EMAIL}</a>
       </p>
       <h2>Suggesting a tool</h2>
       <p>

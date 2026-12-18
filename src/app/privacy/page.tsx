@@ -1,7 +1,9 @@
 import Point7 from '../components/Point7'
 import type { Metadata } from 'next'
+import { CONTACT_EMAIL } from '../lib/site'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/privacy' },
   title: 'Privacy Policy',
   description: 'What data Stackdesk collects, and what it does not.',
 }
@@ -80,7 +82,7 @@ export default function PrivacyPage() {
       <h2>Contact</h2>
       <p>
         Questions about privacy? Email us at{' '}
-        <a href="mailto:p@point7.be" className="inline">p@point7.be</a>.
+        <a href={`mailto:${CONTACT_EMAIL}`} className="inline">{CONTACT_EMAIL}</a>.
       </p>
     </div>
   )

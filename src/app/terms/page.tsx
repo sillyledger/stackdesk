@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { CONTACT_EMAIL } from '../lib/site'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/terms' },
   title: 'Terms of Use',
   description: 'The terms governing your use of Stackdesk.',
 }
@@ -105,7 +106,7 @@ export default function TermsPage() {
       <h2>Contact</h2>
       <p>
         Questions about these terms? Email us at{' '}
-        <a href="mailto:p@point7.be" className="inline">p@point7.be</a>.
+        <a href={`mailto:${CONTACT_EMAIL}`} className="inline">{CONTACT_EMAIL}</a>.
       </p>
     </div>
   )
