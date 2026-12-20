@@ -22,6 +22,12 @@ export default function Sidebar({
         <NavLink href="/submit">
           <span className="menu-num">[2]</span> Submit
         </NavLink>
+        <NavLink href="/advertise">
+          <span className="menu-num">[3]</span> Advertise
+        </NavLink>
+        <NavLink href="/get-reviewed">
+          <span className="menu-num">[4]</span> Get reviewed
+        </NavLink>
       </nav>
 
       <div className="sidebar-label">

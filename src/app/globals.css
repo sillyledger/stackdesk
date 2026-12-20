@@ -266,6 +266,43 @@ a.sponsor-card:hover { border-color: var(--line-strong); }
 .price-box p { margin: 0 0 16px; }
 #enquiry { scroll-margin-top: 80px; }
 
+
+/* ── Get reviewed ── */
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 32px; }
+.hero-actions .btn-primary { display: inline-block; }
+.hero-note { font-family: var(--font-mono); font-size: var(--size-label); color: var(--muted); }
+.offer-card, .info-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; }
+.offer-card { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.offer-card .bullets { margin: 4px 0 0; }
+.price-note { font-family: var(--font-body); font-weight: 400; font-size: var(--size-body); color: var(--muted); }
+.info-card { margin-top: 12px; }
+.info-card p { margin-bottom: 16px; }
+.info-card .btn-secondary { display: inline-block; }
+.info-card .bullets { margin: 12px 0 0; }
+.two-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.two-cards .info-card { margin-top: 12px; }
+.bullets-plus li::before, .bullets-minus li::before {
+  top: 0; width: auto; height: auto; background: none; border-radius: 0;
+  font-family: var(--font-mono); font-size: var(--size-label); line-height: 1.75;
+}
+.bullets-plus li::before { content: '+'; color: var(--green); }
+.bullets-minus li::before { content: '–'; color: var(--muted); }
+.steps-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.faq { margin-top: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); }
+.faq-item { border-top: 1px solid var(--line); }
+.faq-item:first-child { border-top: 0; }
+.faq-item summary {
+  list-style: none; cursor: pointer; padding: 12px 20px; display: flex; justify-content: space-between; gap: 16px;
+  font-family: var(--font-heading); font-weight: 600;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: '+'; font-family: var(--font-mono); font-size: var(--size-label); color: var(--blue); flex: none; }
+.faq-item[open] summary::after { content: '–'; }
+.faq-item p { padding: 0 20px; margin-bottom: 16px; }
+#request { scroll-margin-top: 80px; }
+@media (max-width: 1100px) { .steps-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .two-cards, .steps-4 { grid-template-columns: 1fr; } }
+
 /* ── Submit form ── */
 .submit-form { max-width: 640px; }
 .form-group { margin-bottom: 24px; }

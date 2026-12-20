@@ -12,6 +12,7 @@ export default function Footer() {
           <a href="/categories">Categories</a>
           <a href="/submit">Submit a tool</a>
           <a href="/advertise">Advertise</a>
+          <a href="/get-reviewed">Get reviewed</a>
           <a href="/contact">Contact</a>
         </div>
         <div className="footer-col">
