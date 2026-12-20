@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { CONTACT_EMAIL } from '../lib/site'
 import { EMAIL_MAX_LENGTH, isValidEmail } from '../lib/email'
 
+const FAILED = 'failed'
 const ACCESS_OPTIONS = ['Yes, full access', 'Yes, a free plan is enough', 'No']
 
 function isHttpUrl(value: string): boolean {
@@ -15,7 +16,6 @@ function isHttpUrl(value: string): boolean {
   }
 }
 
-// Same delivery as /advertise: opens a prefilled mail to CONTACT_EMAIL.
 export default function ReviewForm() {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
@@ -25,17 +25,13 @@ export default function ReviewForm() {
   const [about, setAbout] = useState('')
   const [honeypot, setHoneypot] = useState('')
   const [sent, setSent] = useState(false)
-  const [error, setError] = useState('')
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    setError('')
+    setError(null)
 
-    // Honeypot: real users never fill this. Pretend success, send nothing.
-    if (honeypot.trim()) {
-      setSent(true)
-      return
-    }
     if (!name.trim() || !product.trim() || !about.trim()) {
       setError('Please fill in all required fields.')
       return
@@ -49,23 +45,31 @@ export default function ReviewForm() {
       return
     }
 
-    const body = [
-      'Form: get-reviewed',
-      `Your name: ${name.trim()}`,
-      `Email: ${email.trim()}`,
-      `Product name: ${product.trim()}`,
-      `Website: ${website.trim()}`,
-      `Can you give me free access for a week?: ${access}`,
-      `What does it do, and who is it for?: ${about.trim()}`,
-    ].join('\n')
-
+    setSending(true)
     try {
-      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-        `[get-reviewed] ${product.trim()}`
-      )}&body=${encodeURIComponent(body)}`
-      setSent(true)
+      const res = await fetch('/api/get-reviewed', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          product: product.trim(),
+          website: website.trim(),
+          access,
+          about: about.trim(),
+          company_website: honeypot,
+        }),
+      })
+      const data = await res.json().catch(() => null)
+      if (res.ok && data?.ok === true) {
+        setSent(true)
+      } else {
+        setError(FAILED)
+      }
     } catch {
-      setError('Something went wrong. Please try again.')
+      setError(FAILED)
+    } finally {
+      setSending(false)
     }
   }
 
@@ -126,9 +130,20 @@ export default function ReviewForm() {
           required maxLength={2000} value={about} onChange={(e) => setAbout(e.target.value)} />
       </div>
 
-      {error && <p className="form-error" role="alert">{error}</p>}
+      {error && (
+        <p className="form-error" role="alert">
+          {error === FAILED ? (
+            <>
+              Something went wrong. Please email{' '}
+              <a href={`mailto:${CONTACT_EMAIL}`} className="inline">{CONTACT_EMAIL}</a> directly.
+            </>
+          ) : error}
+        </p>
+      )}
 
-      <button type="submit" className="btn-primary form-submit">Send request</button>
+      <button type="submit" className="btn-primary form-submit" disabled={sending}>
+        {sending ? 'Sending…' : 'Send request'}
+      </button>
       <p style={{ marginTop: 16, marginBottom: 0 }}>
         Sending a request is not a booking. Nothing is charged until I say yes.
       </p>
