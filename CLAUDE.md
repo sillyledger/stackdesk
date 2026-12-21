@@ -53,10 +53,18 @@ Sharp corners, 1px borders, no shadows, no gradients. Tokens live in
   Open Sans 400/500/600 = body; Reddit Mono 400/500/700 = sidebar + small labels.
 - Type scale: body 16px / line-height 1.75, labels 13px, ONE large title per
   page. Cards use only 16px and 13px.
-- Layout: fixed 270px left sidebar (wordmark, numbered menu [1] Browse /
-  [2] Submit, Categories list with counts and a ">" on the active one); it
-  becomes a top bar + drawer under 900px. The category list is built from API
-  data (`buildCategoryList` in `lib/categoryList.ts`), also used by /submit.
+- Layout: fixed 270px left sidebar. Pinned header (wordmark + collapse toggle),
+  then a separately scrolling menu: Browse, Categories (expandable: top 8
+  categories by listing count with a ">" on the active one, plus a "View all
+  categories" link to /categories), Submit, Advertise, Get Reviewed, each with
+  an icon (`components/SidebarIcons.tsx`). The sidebar is collapsible to a
+  64px icon-only rail (tooltips on icons; the Categories icon links straight to
+  /categories). Collapsed state is saved in localStorage via
+  `lib/sidebarState.ts` (storage key in `lib/sidebarKey.ts`) and applied
+  pre-paint by an inline script in `layout.tsx` as `<html data-sidebar>`.
+  Under 900px it becomes a top bar (hamburger) + drawer. The category list is
+  built from API data (`buildCategoryList` in `lib/categoryList.ts`), also used
+  by /submit and the /categories page.
 - Tool tiles: letter icon, name, ↗, one-liner, category tag(s). Whole tile
   links via the `card-link-overlay` (z-index 1); inner links (↗, category tags)
   need `position: relative; z-index: 2`. `MAX_TAGS = 2` plus a `+N` pill.

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { getEntries } from '../lib/directory'
 import { buildCategoryList } from '../lib/categoryList'
+import CategoryGrid from '../components/CategoryGrid'
 import { SITE_NAME, SITE_URL } from '../lib/site'
 
 const title = 'All categories'
@@ -47,20 +48,7 @@ export default async function CategoriesPage() {
       </nav>
 
       <h1>All categories</h1>
-      <p className="count" style={{ marginTop: 12 }}>
-        {categories.length} {categories.length === 1 ? 'category' : 'categories'}
-      </p>
-
-      <div className="category-grid">
-        {categories.map((c) => (
-          <Link key={c.slug} href={`/category/${c.slug}`} className="category-card">
-            <span className="card-name">{c.label}</span>
-            <span className="category-card-count">
-              {c.count} {c.count === 1 ? 'tool' : 'tools'}
-            </span>
-          </Link>
-        ))}
-      </div>
+      <CategoryGrid categories={categories} />
     </>
   )
 }

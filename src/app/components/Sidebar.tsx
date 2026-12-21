@@ -1,8 +1,15 @@
-import Link from 'next/link'
 import SidebarShell from './SidebarShell'
 import NavLink from './NavLink'
-import Logo from './Logo'
+import CategoriesMenu from './CategoriesMenu'
+import {
+  BrowseIcon,
+  SubmitIcon,
+  AdvertiseIcon,
+  ReviewIcon,
+} from './SidebarIcons'
 import type { CategoryItem } from '../lib/categoryList'
+
+const TOP_CATEGORIES = 8
 
 export default function Sidebar({
   categories,
@@ -11,36 +18,18 @@ export default function Sidebar({
   categories: CategoryItem[]
   name: string
 }) {
+  const top = [...categories]
+    .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label))
+    .slice(0, TOP_CATEGORIES)
+
   return (
     <SidebarShell name={name}>
-      <Link href="/" className="wordmark"><Logo />{name}</Link>
-
       <nav className="sidebar-menu" aria-label="Main">
-        <NavLink href="/">
-          <span className="menu-num">[1]</span> Browse
-        </NavLink>
-        <NavLink href="/submit">
-          <span className="menu-num">[2]</span> Submit
-        </NavLink>
-        <NavLink href="/advertise">
-          <span className="menu-num">[3]</span> Advertise
-        </NavLink>
-        <NavLink href="/get-reviewed">
-          <span className="menu-num">[4]</span> Get reviewed
-        </NavLink>
-      </nav>
-
-      <div className="sidebar-label">
-        <Link href="/categories" prefetch={false}>Categories</Link>
-      </div>
-      <nav className="sidebar-cats" aria-label="Categories">
-        {categories.map((c) => (
-          <NavLink key={c.slug} href={`/category/${c.slug}`} prefetch={false}>
-            <span className="cat-marker" aria-hidden="true" />
-            <span className="cat-name">{c.label}</span>
-            <span className="cat-count">{c.count}</span>
-          </NavLink>
-        ))}
+        <NavLink href="/" label="Browse" icon={<BrowseIcon />} />
+        <CategoriesMenu top={top} />
+        <NavLink href="/submit" label="Submit" icon={<SubmitIcon />} />
+        <NavLink href="/advertise" label="Advertise" icon={<AdvertiseIcon />} />
+        <NavLink href="/get-reviewed" label="Get Reviewed" icon={<ReviewIcon />} />
       </nav>
     </SidebarShell>
   )

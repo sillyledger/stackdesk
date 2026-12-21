@@ -5,6 +5,7 @@ import Sidebar from './components/Sidebar'
 import Footer from './components/Footer'
 import { getEntries } from './lib/directory'
 import { buildCategoryList } from './lib/categoryList'
+import { SIDEBAR_KEY } from './lib/sidebarKey'
 import { SITE_NAME, SITE_URL, SITE_TAGLINE, SITE_DESCRIPTION } from './lib/site'
 
 const fira = Fira_Sans({
@@ -55,8 +56,13 @@ export default async function RootLayout({
   const categories = buildCategoryList(await getEntries())
 
   return (
-    <html lang="en" className={`${fira.variable} ${open.variable} ${reddit.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${fira.variable} ${open.variable} ${reddit.variable}`}>
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem('${SIDEBAR_KEY}')==='collapsed')document.documentElement.dataset.sidebar='collapsed'}catch(e){}`,
+          }}
+        />
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-LS8EH4PZD8"></script>
         <script
           dangerouslySetInnerHTML={{

@@ -2,27 +2,46 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { useSidebarCollapsed } from '../lib/sidebarState'
 
-/** Client leaf: a link that only needs to know whether it is the active one. */
+/**
+ * Sidebar link: icon + label. Active when the path equals `href` or sits under
+ * one of `matchPrefixes`. In the collapsed rail the label is hidden by CSS and
+ * exposed as a tooltip + accessible name instead.
+ */
 export default function NavLink({
   href,
+  label,
+  icon,
+  matchPrefixes,
   prefetch,
+  className,
   children,
 }: {
   href: string
+  label?: string
+  icon?: React.ReactNode
+  matchPrefixes?: string[]
   prefetch?: boolean
-  children: React.ReactNode
+  className?: string
+  children?: React.ReactNode
 }) {
   const pathname = usePathname()
-  const active = pathname === href
+  const collapsed = useSidebarCollapsed()
+  const active =
+    pathname === href || !!matchPrefixes?.some((p) => pathname.startsWith(p))
+  const cls = [className, active ? 'active' : ''].filter(Boolean).join(' ') || undefined
   return (
     <Link
       href={href}
       prefetch={prefetch}
-      className={active ? 'active' : undefined}
+      className={cls}
       aria-current={active ? 'page' : undefined}
+      aria-label={collapsed && label ? label : undefined}
+      title={collapsed && label ? label : undefined}
     >
-      {children}
+      {icon && <span className="nav-icon">{icon}</span>}
+      {label ? <span className="nav-label">{label}</span> : children}
     </Link>
   )
 }
