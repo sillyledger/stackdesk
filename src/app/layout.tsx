@@ -56,6 +56,17 @@ export default async function RootLayout({
 
   return (
     <html lang="en" className={`${fira.variable} ${open.variable} ${reddit.variable}`}>
+      <head>
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-LS8EH4PZD8"></script>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-LS8EH4PZD8');`,
+          }}
+        />
+      </head>
       <body>
         <Sidebar categories={categories} name={SITE_NAME.toLowerCase()} />
         <div className="shell-main">
