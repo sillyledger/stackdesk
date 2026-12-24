@@ -6,7 +6,8 @@ import AdvertiseForm from './AdvertiseForm'
 import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from '../lib/site'
 
 const title = `Advertise on ${SITE_NAME}`
-const description = 'Put your tool in the sponsor spot on every page of the directory.'
+const description =
+  'Put your tool first in the homepage grid and in the right column of every page of the directory.'
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -66,20 +67,21 @@ export default function AdvertisePage() {
 
       <h1>Advertise on {SITE_NAME}</h1>
       <p className="page-subtitle">
-        Put your tool in the sponsor spot on every page of the directory.
+        Put your tool first in the homepage grid and in the right column of every page.
       </p>
 
       <h2>What you get</h2>
       <ul className="bullets">
+        <li>A sponsor card as the first card in the homepage tool grid.</li>
         <li>
-          A sponsor card at the top of the right column on the home page, every category page and
-          every tool page.
+          The same sponsor card at the top of the right column on the home page, every category
+          page and every tool page.
         </li>
         <li>
           Your logo or initial, product name, a description of up to 120 characters, and a button
           to your site.
         </li>
-        <li>A &quot;Sponsored&quot; label above the card.</li>
+        <li>A &quot;Sponsored&quot; label on both cards.</li>
       </ul>
 
       <h2>How it works</h2>
@@ -98,7 +100,7 @@ export default function AdvertisePage() {
         <tbody>
           <tr><th scope="row">Price</th><td>$49, one-time</td></tr>
           <tr><th scope="row">Length</th><td>30 days, no automatic renewal</td></tr>
-          <tr><th scope="row">Placement</th><td>Right column, all pages</td></tr>
+          <tr><th scope="row">Placement</th><td>First card in the homepage grid, plus the right column on all pages</td></tr>
           <tr><th scope="row">Payment</th><td>Invoice by email, after approval</td></tr>
           <tr><th scope="row">Refunds</th><td>If I decline, you pay nothing</td></tr>
         </tbody>

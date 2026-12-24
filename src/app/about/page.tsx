@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 const FACTS = [
   { label: 'Ratings', value: 'None' },
-  { label: 'Sponsors', value: 'One labelled card' },
+  { label: 'Sponsors', value: 'One at a time, labelled' },
   { label: 'Affiliate links', value: 'Always labelled' },
   { label: 'Made by', value: 'Point7' },
 ]
@@ -61,8 +61,8 @@ export default function AboutPage() {
           </div>
           <div className="write-row">
             <div>
-              <div className="card-name">One sponsor card</div>
-              <p>Paid placement is limited to a single labelled card. Payment never changes how tools are ordered.</p>
+              <div className="card-name">One sponsor at a time</div>
+              <p>Paid placement is limited to one sponsor, shown in the homepage grid and the right column and always labelled &quot;Sponsored&quot;. Payment never changes how the tools themselves are ordered.</p>
             </div>
           </div>
           <div className="write-row">

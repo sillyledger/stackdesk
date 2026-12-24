@@ -2,9 +2,12 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import ToolCard from './ToolCard'
+import FeaturedCard from './FeaturedCard'
 import type { DirectoryEntry } from '../lib/directory'
 
 const PAGE_SIZE = 24
+// The featured card takes one grid slot, so the first page shows one tool fewer.
+const FIRST_PAGE = PAGE_SIZE - 1
 
 export default function DirectoryBrowser({
   entries,
@@ -12,7 +15,7 @@ export default function DirectoryBrowser({
   entries: DirectoryEntry[]
 }) {
   const [query, setQuery] = useState('')
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
+  const [visibleCount, setVisibleCount] = useState(FIRST_PAGE)
   const inputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -38,7 +41,10 @@ export default function DirectoryBrowser({
     })
   }, [entries, query])
 
-  const shown = Math.min(visibleCount, filtered.length)
+  // The featured card is hidden while searching, so give its slot back to a tool.
+  const searching = query.trim() !== ''
+  const limit = searching ? visibleCount + 1 : visibleCount
+  const shown = Math.min(limit, filtered.length)
 
   return (
     <>
@@ -52,7 +58,7 @@ export default function DirectoryBrowser({
           value={query}
           onChange={(e) => {
             setQuery(e.target.value)
-            setVisibleCount(PAGE_SIZE)
+            setVisibleCount(FIRST_PAGE)
           }}
         />
         <kbd className="search-key">/</kbd>
@@ -67,7 +73,8 @@ export default function DirectoryBrowser({
       {filtered.length > 0 ? (
         <>
           <div className="grid">
-            {filtered.slice(0, visibleCount).map((e) => (
+            {!searching && <FeaturedCard />}
+            {filtered.slice(0, limit).map((e) => (
               <ToolCard key={e.id} entry={e} />
             ))}
           </div>

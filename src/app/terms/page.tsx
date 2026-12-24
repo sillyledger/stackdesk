@@ -54,10 +54,11 @@ export default function TermsPage() {
       <h2>Payments and paid services</h2>
       <p>
         Listing a tool is free. Stackdesk has one paid service, a one-time $49
-        payment for the sponsor spot, which shows one sponsor card on the site
-        for 30 days from the day it goes live. Prices are in US dollars.
-        Sponsor cards are labelled &quot;Sponsored&quot;, and no payment changes
-        how tools are ordered or ranked.
+        payment for the sponsor spot, which shows one sponsor at a time, in the
+        homepage grid and in the right column, for 30 days from the day it goes
+        live. Prices are in US dollars. The sponsor is always labelled
+        &quot;Sponsored&quot;, and no payment changes how the tools themselves
+        are ordered or ranked.
       </p>
       <p>
         We approve the sponsor card before any invoice is sent. Payment is by
