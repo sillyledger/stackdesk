@@ -29,7 +29,6 @@ export default function Footer() {
           <a href="https://two.so" target="_blank" rel="noopener noreferrer">TWO Docs</a>
           <a href="https://studybrew.co" target="_blank" rel="noopener noreferrer">Study Brew</a>
           <a href="https://sourtoast.xyz" target="_blank" rel="noopener noreferrer">SourToast</a>
-          <a href="https://sorano.space" target="_blank" rel="noopener noreferrer">Sorano</a>
         </div>
       </div>
       <p className="footer-note">{SITE_NAME}, a <Point7 /> project</p>

@@ -25,4 +25,4 @@ Live at [stackdesk.work](https://stackdesk.work).
 ## Part of the Ryoka ecosystem
 
 Built by [Ryoka](https://ryoka.xyz). Related products: [TWO Docs](https://two.so),
-[Sorano](https://sorano.space), [Kiroka](https://kiroka.xyz), [Liyo](https://liyo.dev).
+[Kiroka](https://kiroka.xyz), [Liyo](https://liyo.dev).
