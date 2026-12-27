@@ -41,6 +41,15 @@ export default function TermsPage() {
         relying on any tool.
       </p>
 
+      <h2 id="editing-listings">Editing listings</h2>
+      <p>
+        We may edit, shorten or remove parts of a submitted description,
+        including links, website addresses, pricing, AI model names, and
+        anything outdated or irrelevant. We may do this before or after a
+        listing is published, without notice. You remain responsible for the
+        accuracy of the information you submit.
+      </p>
+
       <h2>Third-party sites</h2>
       <p>
         Stackdesk links to third-party websites and services, some via affiliate

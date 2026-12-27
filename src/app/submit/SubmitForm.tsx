@@ -160,6 +160,10 @@ export default function SubmitForm({
             value={longDescription}
             onChange={(e) => setLongDescription(e.target.value)}
           />
+          <span className="form-hint">
+            Leave out links and pricing. We may{' '}
+            <a href="/terms#editing-listings" className="inline" target="_blank">edit descriptions</a>.
+          </span>
         </div>
 
         <div className="form-group">
